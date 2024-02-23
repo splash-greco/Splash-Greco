@@ -13,7 +13,7 @@ const montserrat = Montserrat({
 export const metadata = {
   title: "Splash Greco | Versioni di Greco Antico",
   description:
-    "Benvenuto in Splash Greco. Esplora le meraviglie della Grecia antica attraverso la nostra vasta collezione di testi originali e traduzioni moderne.",
+    "Splash Greco. Sito per versioni di Greco Antico. Troverete le vostre versioni di Greco presenti nei libri scolastici.",
 };
 
 export default async function RootLayout({ children }) {
@@ -21,12 +21,7 @@ export default async function RootLayout({ children }) {
 
   return (
     <html lang="it">
-      <head>
-        <meta
-          name="google-site-verification"
-          content="QiGcqdTSfcoJXKqNPq4Btw669K4d6dQb_d4jC3HLDRM"
-        />
-      </head>
+      <head></head>
       <body
         className={`${montserrat.className} selection:bg-purple selection:text-white`}
       >
