@@ -1,0 +1,30 @@
+import { getVersione } from "@/lib/versioni";
+import Footer from "@/components/footer";
+import CardVersioni from "@/components/versione/cardVersioni";
+import BannerDonazioni from "@/components/versione/bannerDonazioni";
+
+export async function generateMetadata({ params }) {
+  const versione = await getVersione(params.idVersione);
+  return {
+    title: `${versione.titolo} | Splash Greco`,
+    description: `Versione Greca: ${versione.versioneGreca.slice(0, 60)} | Versione Tradotta: ${versione.versioneTradotta.slice(0, 60)}`,
+  };
+}
+
+export default async function Versione({ params }) {
+  const versione = await getVersione(params.idVersione);
+  return (
+    <div className="flex flex-col space-y-4">
+      <p className="text-center text-lg font-semibold text-white">
+        {versione.titolo}
+      </p>
+      <CardVersioni traduzione="Greca" versione={versione.versioneGreca} />
+      <BannerDonazioni />
+      <CardVersioni
+        traduzione="Tradotta"
+        versione={versione.versioneTradotta}
+      />
+      <Footer />
+    </div>
+  );
+}

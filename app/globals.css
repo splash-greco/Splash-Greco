@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+body {
+  min-width: 0;
+  min-height: 0;
+  
+  padding: 0;
+  margin: 0;
+  position: relative;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  background-image: url("/background.png");
+  background-size: cover;
+  background-repeat: repeat-y;
+}
+
+html {
+  height: 100%;
+}

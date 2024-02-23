@@ -1,0 +1,39 @@
+import { getVersioni } from "@/lib/versioni";
+
+import { Montserrat } from "next/font/google";
+import "./globals.css";
+import { Toaster } from "react-hot-toast";
+import Header from "@/components/header/header";
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+});
+
+export const metadata = {
+  title: "Splash Greco | Versioni di Greco Antico",
+  description:
+    "Benvenuto in Splash Greco. Esplora le meraviglie della Grecia antica attraverso la nostra vasta collezione di testi originali e traduzioni moderne.",
+};
+
+export default async function RootLayout({ children }) {
+  const versioni = await getVersioni();
+
+  return (
+    <html lang="it">
+      <body
+        className={`${montserrat.className} selection:bg-purple selection:text-white`}
+      >
+        <div className="mx-auto flex flex-col space-y-6 p-3 sm:max-w-[768px]">
+          <header className="rounded border border-cardBorder bg-cardBackground p-2">
+            <Header versioni={versioni} />
+          </header>
+
+          {children}
+
+          <Toaster position="top-center" />
+        </div>
+      </body>
+    </html>
+  );
+}
