@@ -96,7 +96,7 @@ export default function FormRicercaVersione({ autori, versioni }) {
         onChange={handleVersione}
         defaultValue=""
         disabled={!autore}
-        className={`w-full rounded border  ${errors.autore?.message ? "border-red " : "border-cardBorder"} bg-cardBackground p-2 text-white outline-none`}
+        className={`w-full rounded border  ${errors.versione?.message ? "border-red " : "border-cardBorder"} bg-cardBackground p-2 text-white outline-none`}
       >
         <option value="" disabled>
           Seleziona una versione
