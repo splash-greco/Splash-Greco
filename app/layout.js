@@ -21,7 +21,12 @@ export default async function RootLayout({ children }) {
 
   return (
     <html lang="it">
-      <head></head>
+      <head>
+        <meta
+          name="google-site-verification"
+          content="QiGcqdTSfcoJXKqNPq4Btw669K4d6dQb_d4jC3HLDRM"
+        />
+      </head>
       <body
         className={`${montserrat.className} selection:bg-purple selection:text-white`}
       >
