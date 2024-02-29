@@ -34,7 +34,7 @@ export default function FormRicercaVersione({ autori, versioni }) {
     setPending(true);
     const result = await ricercaVersione(formData);
     if (!result.error) {
-      router.push(`/${versione}`);
+      router.push(`/${btoa(versione)}`);
     } else {
       getErrorToast(result.error);
     }

@@ -41,6 +41,7 @@ export default function Header({ versioni }) {
       {isSearching && (
         <div className="mx-auto mt-2 flex flex-col divide-y-[1px] divide-cardBorder overflow-hidden rounded border border-cardBorder bg-cardBackground sm:max-w-[60%]">
           <input
+            autoFocus
             onKeyUp={ricercaHandler}
             className="w-full rounded bg-[#00000000] p-2 text-white outline-none"
             placeholder="Ricerca la tua versione"

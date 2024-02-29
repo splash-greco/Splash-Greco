@@ -10,7 +10,7 @@ export default function Results({ ricerca, versioni }) {
       <ul className="flex max-h-48 flex-col divide-y-[1px] divide-cardBorder overflow-y-scroll">
         {versioniFiltrate.slice(0, 20).map((element) => {
           return (
-            <Link href={`/${element}`} key={element}>
+            <Link href={`/${btoa(element)}`} key={element}>
               <li className="flex cursor-pointer flex-col p-2">
                 <p className="text-sm text-gray">{versioni[element].autore}</p>
                 <p className="font-bold text-white">
@@ -26,7 +26,10 @@ export default function Results({ ricerca, versioni }) {
   return (
     <p className="p-2 text-white">
       Nessuna versione trovata. <br />
-      <span className="text-purple font-semibold brightness-125">Richiedila</span> gratuitamente dal form in basso!
+      <span className="font-semibold text-purple brightness-125">
+        Richiedila
+      </span>{" "}
+      gratuitamente dal form in basso!
     </p>
   );
 }
