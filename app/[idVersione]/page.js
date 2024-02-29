@@ -8,7 +8,7 @@ export async function generateMetadata({ params }) {
     atob(decodeURIComponent(params.idVersione)),
   );
   return {
-    title: `${versione.titolo}`,
+    title: `${versione.titolo} | Splash Greco`,
     description: `Versione Greca: ${versione.versioneGreca.slice(0, 60)} | Versione Tradotta: ${versione.versioneTradotta.slice(0, 60)}`,
   };
 }
