@@ -20,18 +20,18 @@ export default function Results({ versioni }) {
   }
 
   return (
-    <div className="flex max-h-64 flex-col divide-y-[1px] divide-cardBorder overflow-y-scroll border-cardBorder">
+    <div className="flex max-h-64 flex-col divide-y-[1px] divide-cardBorder border-cardBorder">
       <div className="flex items-center justify-between bg-cardBackground p-2">
         <input
           onChange={handleResults}
           className="bg-transparent flex-1 text-white outline-none"
-          placeholder="Cerca il titolo della tua versione"
+          placeholder="Ricerca la tua versione"
         ></input>
         <GoSearch className="fill-white" size={20} />
       </div>
-      <ul
+      <div
         ref={parent}
-        className="flex flex-col divide-y-[1px] divide-cardBorder"
+        className="flex flex-col divide-y-[1px] divide-cardBorder overflow-y-scroll"
       >
         {results.length > 0 ? (
           results.slice(0, 50).map((element) => {
@@ -55,7 +55,7 @@ export default function Results({ versioni }) {
             </p>
           </div>
         )}
-      </ul>
+      </div>
     </div>
   );
 }
