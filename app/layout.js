@@ -1,10 +1,7 @@
-import { getVersioni } from "@/lib/versioni";
-
 import { Montserrat } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
-import Header from "@/components/header/header";
-import HeaderContainer from "@/components/header/headerContainer";
+import Header from "@/components/header";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -28,16 +25,15 @@ export default async function RootLayout({ children }) {
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1718974104874646"
-          crossorigin="anonymous"
+          crossOrigin="anonymous"
         ></script>
       </head>
       <body
         className={`${montserrat.className} selection:bg-purple selection:text-white`}
       >
         <div className="mx-auto flex flex-col space-y-6 p-3 sm:max-w-[768px]">
-          <HeaderContainer />
+          <Header />
           {children}
-
           <Toaster position="top-center" />
         </div>
       </body>
