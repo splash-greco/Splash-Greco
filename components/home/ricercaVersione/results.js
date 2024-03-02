@@ -14,7 +14,7 @@ export default function Results({ versioni }) {
       versioni.filter((element) =>
         element.titolo
           .toLowerCase()
-          .includes(results ? event.target.value : ""),
+          .includes(results ? event.target.value.toLowerCase() : ""),
       ),
     );
   }
