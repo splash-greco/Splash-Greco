@@ -23,6 +23,7 @@ module.exports = {
       black: "#151515",
       donationBackground: "#58815785",
       donationBorder: "#a3b18a90",
+      transparent: "#00000000"
     },
   },
   plugins: [],

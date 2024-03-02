@@ -1,5 +1,5 @@
 "use client";
-import { MdAccountCircle } from "react-icons/md";
+import { FaUserCircle, FaHome } from "react-icons/fa";
 import Link from "next/link";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "@/app/firebase/config";
@@ -15,7 +15,10 @@ export default function Header() {
         </Link>
         <div className="flex items-center gap-x-2">
           <Link href={user ? "/account" : "/login"}>
-            <MdAccountCircle size={22} className="cursor-pointer fill-white" />
+            <FaUserCircle size={22} className="cursor-pointer fill-white" />
+          </Link>
+          <Link href={"/"}>
+            <FaHome size={22} className="cursor-pointer fill-white" />
           </Link>
         </div>
       </div>
