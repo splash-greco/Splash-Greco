@@ -2,39 +2,40 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { GoSearch } from "react-icons/go";
-import { useAutoAnimate } from "@formkit/auto-animate/react";
+import { FaMagnifyingGlass } from "react-icons/fa6";
+import { IoFilterSharp } from "react-icons/io5";
 
 export default function Results({ versioni }) {
-  const [results, setResults] = useState(versioni.slice(0, 50));
-  const [parent, enableAnimations] = useAutoAnimate();
+  const [ricerca, setRicerca] = useState("");
 
-  function handleResults(event) {
-    setResults(
-      versioni.filter((element) =>
-        element.titolo
-          .toLowerCase()
-          .includes(results ? event.target.value.toLowerCase() : ""),
-      ),
-    );
+  function handleRicerca(event) {
+    setRicerca(event.target.value);
   }
 
+  const versioniFiltrate = versioni.filter((element) =>
+    element.titolo.toLowerCase().includes(ricerca.trim().toLowerCase()),
+  );
+
   return (
-    <div className="flex max-h-64 flex-col divide-y-[1px] divide-cardBorder border-cardBorder">
-      <div className="flex items-center justify-between bg-cardBackground p-2">
-        <input
-          onChange={handleResults}
-          className="bg-transparent flex-1 text-white outline-none"
-          placeholder="Ricerca la tua versione"
-        ></input>
-        <GoSearch className="fill-white" size={20} />
+    <div className="flex max-h-64 flex-col border-cardBorder">
+      <div className="flex items-center divide-x-[1px] divide-cardBorder border-b border-cardBorder bg-cardBackground">
+        <div className="flex flex-1 items-center gap-2 p-2">
+          <FaMagnifyingGlass className="fill-white" size={18} />
+          <input
+            onChange={handleRicerca}
+            className="flex-1 bg-transparent text-white outline-none"
+            placeholder="Ricerca la tua versione"
+          ></input>
+        </div>
+        <div className="flex items-center justify-center gap-2 p-2">
+          <p className="font-semibold text-white">{versioniFiltrate.length}</p>
+          <IoFilterSharp className="fill-white" size={18}/>
+        </div>
       </div>
-      <div
-        ref={parent}
-        className="flex flex-col divide-y-[1px] divide-cardBorder overflow-y-scroll"
-      >
-        {results.length > 0 ? (
-          results.slice(0, 50).map((element) => {
+
+      <div className="flex flex-col divide-y-[1px] divide-cardBorder overflow-y-scroll">
+        {versioniFiltrate.length > 0 ? (
+          versioniFiltrate.slice(0, 30).map((element) => {
             return (
               <Link
                 className="p-2"
