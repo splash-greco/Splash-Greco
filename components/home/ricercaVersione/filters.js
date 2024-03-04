@@ -14,7 +14,7 @@ export default function Filter({ autori, filters, handleFilters }) {
       <select
         defaultValue={filters.autore ? filters.autore : ""}
         onChange={handleAutore}
-        className={`w-min appearance-none rounded-full text-center font-semibold shadow-sm outline-none ${filters.autore ? "bg-purple" : "bg-cardBorder"} py-1 text-sm text-white`}
+        className={`w-min appearance-none rounded text-center font-semibold shadow-sm outline-none ${filters.autore ? "bg-purple" : "bg-cardBorder"} py-1 text-sm text-white`}
         type="button"
       >
         <option value="">Tutti gli autori</option>
@@ -28,7 +28,7 @@ export default function Filter({ autori, filters, handleFilters }) {
       </select>
       <button
         onClick={handleVersioneGreca}
-        className={`rounded-full ${filters.versioneGreca ? "bg-purple" : "bg-cardBorder"} px-2 py-1 text-center text-sm font-semibold text-white shadow-sm`}
+        className={`rounded ${filters.versioneGreca ? "bg-purple" : "bg-cardBorder"} px-2 py-1 text-center text-sm font-semibold text-white shadow-sm`}
       >
         Versione Greca
       </button>

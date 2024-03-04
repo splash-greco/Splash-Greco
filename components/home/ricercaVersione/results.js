@@ -1,20 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { FaMagnifyingGlass } from "react-icons/fa6";
 import { IoFilterSharp } from "react-icons/io5";
 import Filter from "./filters";
+import _ from "lodash";
 
 export default function Results({ autori, versioni }) {
   const [results, setResults] = useState(versioni);
 
   const [filtersShow, setFiltersShow] = useState(false);
-  const [filters, setFilters] = useState({
+
+  const filterInitialState = {
     ricerca: "",
     autore: null,
     versioneGreca: false,
-  });
+  };
+  const [filters, setFilters] = useState(filterInitialState);
 
   function handleRicerca(event) {
     handleFilters({
@@ -28,8 +31,8 @@ export default function Results({ autori, versioni }) {
   }
 
   function handleFilters(filtersEdited) {
-    setFilters(filtersEdited);
     let resultsFiltered = versioni;
+
     resultsFiltered = resultsFiltered.filter((element) =>
       element.titolo.toLowerCase().includes(filtersEdited.ricerca),
     );
@@ -39,11 +42,13 @@ export default function Results({ autori, versioni }) {
         (element) => element.autore === filtersEdited.autore,
       );
     }
-    if (filtersEdited.versioneGreca)
+    if (filtersEdited.versioneGreca) {
       resultsFiltered = resultsFiltered.filter(
         (element) => element.versioneGreca,
       );
+    }
 
+    setFilters(filtersEdited);
     setResults(resultsFiltered);
   }
 
@@ -60,7 +65,7 @@ export default function Results({ autori, versioni }) {
         </div>
         <div
           onClick={handleFiltersShow}
-          className="flex cursor-pointer items-center justify-center gap-2 p-2"
+          className={`flex cursor-pointer items-center justify-center gap-2 p-2 ${!_.isEqual(filters, filterInitialState) && "bg-purple"}`}
         >
           <p className="font-semibold text-white">{results.length}</p>
           <IoFilterSharp className="fill-white" size={18} />
@@ -89,7 +94,9 @@ export default function Results({ autori, versioni }) {
           })
         ) : (
           <div className="p-2">
-            <p className="text-white text-center">Nessuna versione trovata, prova a richiederla!</p>
+            <p className="text-center text-white">
+              Nessuna versione trovata, prova a richiederla!
+            </p>
           </div>
         )}
       </div>
