@@ -14,7 +14,7 @@ export default function Results({ autori, versioni }) {
 
   const filterInitialState = {
     ricerca: "",
-    autore: null,
+    autore: "",
     versioneGreca: false,
   };
   const [filters, setFilters] = useState(filterInitialState);
