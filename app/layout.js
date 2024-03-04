@@ -18,6 +18,7 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="it">
       <head>
+        <meta name="theme-color" content="#5d69be" />
         <meta
           name="google-site-verification"
           content="QiGcqdTSfcoJXKqNPq4Btw669K4d6dQb_d4jC3HLDRM"
