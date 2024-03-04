@@ -2,6 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
+::-webkit-scrollbar{
+  height: 0;
+}
 
 body {
   min-width: 0;

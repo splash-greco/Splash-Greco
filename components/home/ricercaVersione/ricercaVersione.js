@@ -1,10 +1,11 @@
-import { getVersioni } from "@/lib/versioni";
+import { getAutori, getVersioni } from "@/lib/versioni";
 
 import { Suspense } from "react";
 import Caricamento from "../../UI/caricamento";
 import Results from "./results";
 
 async function GetResults() {
+  const autori = await getAutori();
   const versioni = await getVersioni();
 
   versioni.sort((a, b) => {
@@ -17,7 +18,7 @@ async function GetResults() {
     return 0;
   });
 
-  return <Results versioni={versioni} />;
+  return <Results autori={autori} versioni={versioni} />;
 }
 
 export default async function RicercaVersione() {

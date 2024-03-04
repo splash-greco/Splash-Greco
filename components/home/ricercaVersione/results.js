@@ -1,23 +1,54 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FaMagnifyingGlass } from "react-icons/fa6";
 import { IoFilterSharp } from "react-icons/io5";
+import Filter from "./filters";
 
-export default function Results({ versioni }) {
-  const [ricerca, setRicerca] = useState("");
+export default function Results({ autori, versioni }) {
+  const [results, setResults] = useState(versioni);
+
+  const [filtersShow, setFiltersShow] = useState(false);
+  const [filters, setFilters] = useState({
+    ricerca: "",
+    autore: null,
+    versioneGreca: false,
+  });
 
   function handleRicerca(event) {
-    setRicerca(event.target.value);
+    handleFilters({
+      ...filters,
+      ricerca: event.target.value.trim().toLowerCase(),
+    });
   }
 
-  const versioniFiltrate = versioni.filter((element) =>
-    element.titolo.toLowerCase().includes(ricerca.trim().toLowerCase()),
-  );
+  function handleFiltersShow() {
+    setFiltersShow((prevState) => !prevState);
+  }
+
+  function handleFilters(filtersEdited) {
+    setFilters(filtersEdited);
+    let resultsFiltered = versioni;
+    resultsFiltered = resultsFiltered.filter((element) =>
+      element.titolo.toLowerCase().includes(filtersEdited.ricerca),
+    );
+
+    if (filtersEdited.autore) {
+      resultsFiltered = resultsFiltered.filter(
+        (element) => element.autore === filtersEdited.autore,
+      );
+    }
+    if (filtersEdited.versioneGreca)
+      resultsFiltered = resultsFiltered.filter(
+        (element) => element.versioneGreca,
+      );
+
+    setResults(resultsFiltered);
+  }
 
   return (
-    <div className="flex max-h-64 flex-col border-cardBorder">
+    <div className="flex flex-col border-cardBorder">
       <div className="flex items-center divide-x-[1px] divide-cardBorder border-b border-cardBorder bg-cardBackground">
         <div className="flex flex-1 items-center gap-2 p-2">
           <FaMagnifyingGlass className="fill-white" size={18} />
@@ -27,15 +58,24 @@ export default function Results({ versioni }) {
             placeholder="Ricerca la tua versione"
           ></input>
         </div>
-        <div className="flex items-center justify-center gap-2 p-2">
-          <p className="font-semibold text-white">{versioniFiltrate.length}</p>
-          <IoFilterSharp className="fill-white" size={18}/>
+        <div
+          onClick={handleFiltersShow}
+          className="flex cursor-pointer items-center justify-center gap-2 p-2"
+        >
+          <p className="font-semibold text-white">{results.length}</p>
+          <IoFilterSharp className="fill-white" size={18} />
         </div>
       </div>
-
-      <div className="flex flex-col divide-y-[1px] divide-cardBorder overflow-y-scroll">
-        {versioniFiltrate.length > 0 ? (
-          versioniFiltrate.slice(0, 30).map((element) => {
+      {filtersShow && (
+        <Filter
+          autori={autori}
+          filters={filters}
+          handleFilters={handleFilters}
+        />
+      )}
+      <div className="flex max-h-52 flex-col divide-y-[1px] divide-cardBorder overflow-y-scroll">
+        {results.length > 0 ? (
+          results.slice(0, 50).map((element) => {
             return (
               <Link
                 className="p-2"
@@ -49,11 +89,7 @@ export default function Results({ versioni }) {
           })
         ) : (
           <div className="p-2">
-            <p className="text-white">
-              Nessuna versione trovata.
-              <br />
-              <p>Richiedila gratuitamente dal form in basso!</p>
-            </p>
+            <p className="text-white text-center">Nessuna versione trovata, prova a richiederla!</p>
           </div>
         )}
       </div>

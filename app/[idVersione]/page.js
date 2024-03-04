@@ -9,7 +9,7 @@ export async function generateMetadata({ params }) {
   );
   return {
     title: `${versione.titolo} | Splash Greco`,
-    description: `Versione Greca: ${versione.versioneGreca.slice(0, 60)} | Versione Tradotta: ${versione.versioneTradotta.slice(0, 60)}`,
+    description: `${versione.versioneGreca ? versione.versioneGreca.slice(0, 70) + " | " : ""}${versione.versioneTradotta.slice(0, 70)}`,
   };
 }
 export default async function Versione({ params }) {
@@ -21,7 +21,14 @@ export default async function Versione({ params }) {
       <p className="text-center text-lg font-semibold text-white">
         {versione.titolo}
       </p>
-      <CardVersioni traduzione="Greca" versione={versione.versioneGreca} />
+      <CardVersioni
+        traduzione="Greca"
+        versione={
+          versione.versioneGreca
+            ? versione.versioneGreca
+            : "Versione Greca non disponibile."
+        }
+      />
       <BannerDonazioni />
       <CardVersioni
         traduzione="Tradotta"
