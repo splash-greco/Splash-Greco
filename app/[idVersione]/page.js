@@ -18,9 +18,10 @@ export default async function Versione({ params }) {
   );
   return (
     <div className="flex flex-col space-y-4">
-      <p className="text-center text-lg font-semibold text-white">
-        {versione.titolo}
-      </p>
+      <div>
+        <p className="text-center text-lg font-semibold text-white">{versione.titolo}</p>
+        <p className="text-center text-sm text-gray">{versione.autore}</p>
+      </div>
       <CardVersioni
         traduzione="Greca"
         versione={
