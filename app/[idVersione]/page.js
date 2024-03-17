@@ -20,7 +20,7 @@ export default async function Versione({ params }) {
     <div className="flex flex-col space-y-4">
       <div>
         <p className="text-center text-lg font-semibold text-white">{versione.titolo}</p>
-        <p className="text-center text-sm text-gray">{versione.autore}</p>
+        <p className="text-center text-sm text-gray">{versione.autore ? versione.autore : "Autore sconosciuto"}</p>
       </div>
       <CardVersioni
         traduzione="Greca"
