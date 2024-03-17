@@ -3,6 +3,7 @@ import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import Header from "@/components/header";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/react";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -29,7 +30,7 @@ export default async function RootLayout({ children }) {
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1718974104874646"
           crossOrigin="anonymous"
         ></script>
-
+        <Analytics />
         <Script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-F3GJWJFT6J"
