@@ -2,7 +2,6 @@ import { Montserrat } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import Header from "@/components/header";
-import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 
 const montserrat = Montserrat({
@@ -31,7 +30,7 @@ export default async function RootLayout({ children }) {
           crossOrigin="anonymous"
         ></script>
         <Analytics />
-        <Script
+        {/* <Script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-F3GJWJFT6J"
         ></Script>
@@ -41,7 +40,7 @@ export default async function RootLayout({ children }) {
             gtag('js', new Date());
 
             gtag('config', 'G-F3GJWJFT6J');`}
-        </Script>
+        </Script> */}
       </head>
       <body
         className={`${montserrat.className} selection:bg-purple selection:text-white`}
