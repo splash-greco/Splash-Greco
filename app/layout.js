@@ -2,6 +2,7 @@ import { Montserrat } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import Header from "@/components/header";
+import Script from "next/script";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -28,6 +29,18 @@ export default async function RootLayout({ children }) {
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1718974104874646"
           crossOrigin="anonymous"
         ></script>
+
+        <Script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-F3GJWJFT6J"
+        ></Script>
+        <Script id="google-analytics">
+          {`window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'G-F3GJWJFT6J');`}
+        </Script>
       </head>
       <body
         className={`${montserrat.className} selection:bg-purple selection:text-white`}
