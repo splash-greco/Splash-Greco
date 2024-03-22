@@ -95,16 +95,20 @@ export default function FormRichiediVersione() {
   async function clientAction(formData) {
     setPending(true);
     if (!pending) {
-      const result = await createRichiesta({ ...formData, email: user.email });
-      if (!result.error) {
-        getSuccessToast(
-          "Richiesta inviata con successo!\n\nStiamo lavorando per fornirti la versione richiesta.",
-        );
-        reset();
-      } else {
-        getErrorToast(result.error);
-      }
-      setPending(false);
+      createRichiesta({ ...formData, email: user.email })
+        .then((result) => {
+          if (!result.error) {
+            getSuccessToast(
+              "Richiesta inviata con successo!\n\nStiamo lavorando per fornirti la versione richiesta.",
+            );
+            reset();
+          } else {
+            getErrorToast(result.error);
+          }
+        })
+        .finally(() => {
+          setPending(false);
+        });
     }
   }
 

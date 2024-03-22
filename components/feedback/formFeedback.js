@@ -23,17 +23,21 @@ export default function FormFeedback() {
   async function clientAction(formData) {
     setPending(true);
     if (!pending) {
-      const result = await createFeedback(formData);
-      if (!result.error) {
-        getIconToast(
-          "Feedback inviato con successo!\n\nGrazie per aiutarci a migliorare l'esperienza in Splash Greco.",
-          "❤️",
-        );
-        reset();
-      } else {
-        getErrorToast(result.error);
-      }
-      setPending(false);
+      createFeedback(formData)
+        .then((result) => {
+          if (!result.error) {
+            getIconToast(
+              "Feedback inviato con successo!\n\nGrazie per aiutarci a migliorare l'esperienza in Splash Greco.",
+              "❤️",
+            );
+            reset();
+          } else {
+            getErrorToast(result.error);
+          }
+        })
+        .finally(() => {
+          setPending(false);
+        });
     }
   }
 
