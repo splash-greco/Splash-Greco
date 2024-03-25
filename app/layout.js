@@ -24,23 +24,7 @@ export default async function RootLayout({ children }) {
           name="google-site-verification"
           content="QiGcqdTSfcoJXKqNPq4Btw669K4d6dQb_d4jC3HLDRM"
         />
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1718974104874646"
-          crossOrigin="anonymous"
-        ></script>
         <Analytics />
-        {/* <Script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-F3GJWJFT6J"
-        ></Script>
-        <Script id="google-analytics">
-          {`window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-
-            gtag('config', 'G-F3GJWJFT6J');`}
-        </Script> */}
       </head>
       <body
         className={`${montserrat.className} selection:bg-purple selection:text-white`}
