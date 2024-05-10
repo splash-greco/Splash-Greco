@@ -2,7 +2,7 @@ import { Montserrat } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import Header from "@/components/header";
-import { Analytics } from "@vercel/analytics/react";
+import { GoogleAnalytics } from '@next/third-parties/google'
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -24,7 +24,6 @@ export default async function RootLayout({ children }) {
           name="google-site-verification"
           content="QiGcqdTSfcoJXKqNPq4Btw669K4d6dQb_d4jC3HLDRM"
         />
-        <Analytics />
       </head>
       <body
         className={`${montserrat.className} selection:bg-purple selection:text-white`}
@@ -35,6 +34,7 @@ export default async function RootLayout({ children }) {
           <Toaster position="top-center" />
         </div>
       </body>
+      <GoogleAnalytics gaId="G-F3GJWJFT6J" />
     </html>
   );
 }

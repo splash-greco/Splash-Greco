@@ -11,6 +11,7 @@
   "dependencies": {
     "@formkit/tempo": "^0.0.15",
     "@hookform/resolvers": "^3.3.4",
+    "@next/third-parties": "^14.2.3",
     "@vercel/analytics": "^1.2.2",
     "firebase": "^10.8.0",
     "framer-motion": "^11.0.8",
