@@ -12,7 +12,7 @@ Le funzionalità principali di *Splash Greco* sono:
 ## Come utilizzare il sito
 Utilizzare il sito è semplicissimo:
 
-1. **Navigazione***: Visita https://splashgreco.vercel.app per esplorare la collezione di testi disponibili.
+1. **Navigazione**: Visita https://splashgreco.vercel.app per esplorare la collezione di testi disponibili.
 1. **Ricerca**: Utilizza la barra di ricerca per trovare specifici testi o autori.
 1. **Richiesta di Versioni**: Se non trovi il testo desiderato, clicca su "Richiedi la tua versione" e compila il modulo per inviare una richiesta.
 
