@@ -24,6 +24,7 @@ export default async function RootLayout({ children }) {
           name="google-site-verification"
           content="QiGcqdTSfcoJXKqNPq4Btw669K4d6dQb_d4jC3HLDRM"
         />
+        <meta name="google-adsense-account" content="ca-pub-4396867089428895"/>
       </head>
       <body
         className={`${montserrat.className} selection:bg-purple selection:text-white`}
