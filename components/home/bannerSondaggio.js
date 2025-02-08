@@ -4,6 +4,7 @@ import { voteSondaggio } from "@/lib/actions";
 import { getErrorToast } from "@/lib/getToast";
 import React, { useEffect, useState } from "react";
 import Caricamento from "../UI/caricamento";
+import { analytics } from "@/app/firebase/config";
 
 function SceltaPossibile({ text, index, currentVote, onClick }) {
   return (
@@ -42,6 +43,9 @@ export default function BannerSondaggio() {
     } finally {
       localStorage.setItem("votoSondaggioTelegram", newVote);
       setCurrentVote(newVote);
+      if (analytics) {
+        logEvent(analytics, "vote_telegram");
+      }
     }
   }
 
@@ -50,7 +54,7 @@ export default function BannerSondaggio() {
 
     const votoSondaggioTelegram = localStorage.getItem("votoSondaggioTelegram");
     if (votoSondaggioTelegram) setCurrentVote(votoSondaggioTelegram);
-    
+
     setIsLoading(false);
   }, []);
 
