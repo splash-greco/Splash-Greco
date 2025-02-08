@@ -2,7 +2,6 @@ import { getVersione } from "@/lib/versioni";
 import Footer from "@/components/footer";
 import CardVersioni from "@/components/versione/cardVersioni";
 import BannerDonazioni from "@/components/versione/bannerDonazioni";
-import VersioneAnalytics from "@/components/versione/versioneAnalytics";
 
 export async function generateMetadata({ params }) {
   const versione = await getVersione(
@@ -42,11 +41,6 @@ export default async function Versione({ params }) {
         versione={versione.versioneTradotta}
       />
       <Footer />
-      <VersioneAnalytics
-        id={params.idVersione}
-        autore={versione.autore}
-        titolo={versione.titolo}
-      />
     </div>
   );
 }
