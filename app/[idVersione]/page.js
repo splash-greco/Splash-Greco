@@ -10,6 +10,7 @@ export async function generateMetadata({ params }) {
   return {
     title: `${versione.titolo} | Splash Greco`,
     description: `${versione.versioneGreca ? versione.versioneGreca.slice(0, 70) + " | " : ""}${versione.versioneTradotta.slice(0, 70)}`,
+    robots: "index, follow", // Assicura che sia indicizzabile
   };
 }
 export default async function Versione({ params }) {
