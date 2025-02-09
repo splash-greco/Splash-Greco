@@ -87,7 +87,10 @@ export default function Results({ autori, versioni }) {
                 key={element.id}
                 href={`/${btoa(element.id)}`}
               >
-                <p className="text-sm text-gray">{element.autore ? element.autore : "Autore sconosciuto"}</p>
+                <p className="text-sm text-gray">
+                  {element.autore ? element.autore : "Autore sconosciuto"}
+                  {element.libro && ", " + element.libro}
+                </p>
                 <p className="text-white">{element.titolo}</p>
               </Link>
             );

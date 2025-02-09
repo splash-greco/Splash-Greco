@@ -1,10 +1,8 @@
 "use client";
 
 import { voteSondaggio } from "@/lib/actions";
-import { getErrorToast } from "@/lib/getToast";
+import { getErrorToast, getIconToast } from "@/lib/getToast";
 import React, { useEffect, useState } from "react";
-import Caricamento from "../UI/caricamento";
-
 function SceltaPossibile({ text, index, currentVote, onClick }) {
   return (
     <div
@@ -28,8 +26,7 @@ function SceltaPossibile({ text, index, currentVote, onClick }) {
 export default function BannerSondaggio() {
   const options = ["Si, sono interessato/a ✅", "Non mi interessa ❌"];
   const [currentVote, setCurrentVote] = useState(-1);
-  const [isLoading, setIsLoading] = useState(true);
-  const [visibility, setVisibility] = useState(false);
+  const [visibility, setVisibility] = useState(true);
 
   async function updateVote(newVote) {
     //Se ha rivotato uguale ritorno
@@ -42,48 +39,50 @@ export default function BannerSondaggio() {
     } finally {
       localStorage.setItem("votoSondaggioTelegram", newVote);
       setCurrentVote(newVote);
+
+      if (newVote == 0)
+        getIconToast(
+          "Grazie per il tuo voto!\n\nOra passa parola: più persone votano, più il canale diventa realtà!",
+          "🚀",
+        );
     }
   }
 
   useEffect(() => {
+    setVisibility(false);
     if (new Date() < new Date("2025-02-15")) setVisibility(true);
 
     const votoSondaggioTelegram = localStorage.getItem("votoSondaggioTelegram");
     if (votoSondaggioTelegram) setCurrentVote(votoSondaggioTelegram);
-
-    setIsLoading(false);
   }, []);
 
   return (
     <>
       {visibility && (
         <div className="rounded border border-donationBorder bg-donationBackground p-2">
-          {isLoading && <Caricamento />}
-          {!isLoading && (
-            <div className="flex-col space-y-2">
-              <div>
-                <p className="font-semibold text-white">Sondaggio anonimo 👋🏻</p>
-                <p className="text-white">
-                  Saresti interessato/a ad un canale Telegram totalmente
-                  gratuito per scambiarsi versioni ed esercizi di Greco Antico?
-                </p>
-              </div>
-              {options.map((element, index) => {
-                return (
-                  <SceltaPossibile
-                    key={index}
-                    text={element}
-                    index={index}
-                    currentVote={currentVote}
-                    onClick={updateVote}
-                  />
-                );
-              })}
-              <p className="text-center text-xs font-semibold text-gray">
-                Il sondaggio terminerà il 15 Febbraio 2025
+          <div className="flex-col space-y-2">
+            <div>
+              <p className="font-semibold text-white">Sondaggio anonimo 👋🏻</p>
+              <p className="text-white">
+                Saresti interessato/a ad un canale Telegram totalmente gratuito
+                per scambiarsi versioni ed esercizi di Greco Antico?
               </p>
             </div>
-          )}
+            {options.map((element, index) => {
+              return (
+                <SceltaPossibile
+                  key={index}
+                  text={element}
+                  index={index}
+                  currentVote={currentVote}
+                  onClick={updateVote}
+                />
+              );
+            })}
+            <p className="text-center text-xs font-semibold text-gray">
+              Il sondaggio terminerà il 15 Febbraio 2025
+            </p>
+          </div>
         </div>
       )}
     </>

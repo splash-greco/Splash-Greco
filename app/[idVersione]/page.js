@@ -26,6 +26,7 @@ export default async function Versione({ params }) {
         </p>
         <p className="text-center text-sm text-gray">
           {versione.autore ? versione.autore : "Autore sconosciuto"}
+          {versione.libro && ", " + versione.libro}
         </p>
       </div>
       <CardVersioni
