@@ -64,7 +64,7 @@ export default function BannerSondaggio() {
             <div>
               <p className="font-semibold text-white">Sondaggio anonimo 👋🏻</p>
               <p className="text-white">
-                Ti interessa un canale Telegram gratuito per scambiare versioni ed esercizi con altri studenti e rimanere aggiornat* sulle nuove versioni aggiunte al sito?
+                Saresti interessat* ad un canale Telegram gratuito per scambiare versioni ed esercizi con altri studenti e rimanere aggiornat* sulle nuove versioni aggiunte al sito?
               </p>
             </div>
             {options.map((element, index) => {
