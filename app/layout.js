@@ -2,7 +2,7 @@ import { Montserrat } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import Header from "@/components/header";
-import { GoogleAnalytics } from '@next/third-parties/google'
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -27,13 +27,11 @@ export default async function RootLayout({ children }) {
         <meta name="google-adsense-account" content="ca-pub-4396867089428895"/>
       </head>
       <body
-        className={`${montserrat.className} selection:bg-purple selection:text-white`}
+        className={`${montserrat.className} mx-auto flex flex-col space-y-6 p-3 selection:bg-purple sm:max-w-[768px]`}
       >
-        <div className="mx-auto flex flex-col space-y-6 p-3 sm:max-w-[768px]">
-          <Header />
-          {children}
-          <Toaster position="top-center" />
-        </div>
+        <Header />
+        {children}
+        <Toaster position="top-center" />
       </body>
       <GoogleAnalytics gaId="G-F3GJWJFT6J" />
     </html>
