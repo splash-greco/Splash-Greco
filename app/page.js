@@ -1,15 +1,15 @@
 import Hero from "@/components/home/hero";
-import RicercaVersione from "@/components/home/ricercaVersione/ricercaVersione";
 import Footer from "@/components/footer";
 import BannerSondaggio from "@/components/home/bannerSondaggio";
 import RichiediVersioneWrapper from "@/components/home/richiediVersione/RichiediVersioneWrapper";
+import RicercaVersioneWrapper from "@/components/home/ricercaVersione/RicercaVersioneWrapper";
 
 export default function Home() {
   return (
     <>
       <Hero />
       <BannerSondaggio />
-      <RicercaVersione />
+      <RicercaVersioneWrapper />
       <RichiediVersioneWrapper />
       <Footer />
     </>

@@ -3,52 +3,19 @@
 import Link from "next/link";
 import { useState } from "react";
 import { FaMagnifyingGlass } from "react-icons/fa6";
-import { IoFilterSharp } from "react-icons/io5";
-import Filter from "./filters";
-import _ from "lodash";
+import { MdLibraryBooks } from "react-icons/md";
 
-export default function Results({ autori, versioni }) {
+export default function VersioniResults({ autori, versioni }) {
   const [results, setResults] = useState(versioni);
 
-  const [filtersShow, setFiltersShow] = useState(false);
-
-  const filterInitialState = {
-    ricerca: "",
-    autore: "",
-    versioneGreca: false,
-  };
-  const [filters, setFilters] = useState(filterInitialState);
-
   function handleRicerca(event) {
-    handleFilters({
-      ...filters,
-      ricerca: event.target.value.trim().toLowerCase(),
-    });
-  }
-
-  function handleFiltersShow() {
-    setFiltersShow((prevState) => !prevState);
-  }
-
-  function handleFilters(filtersEdited) {
     let resultsFiltered = versioni;
-
     resultsFiltered = resultsFiltered.filter((element) =>
-      element.titolo.toLowerCase().includes(filtersEdited.ricerca),
+      element.titolo
+        .toLowerCase()
+        .includes(event.target.value.trim().toLowerCase()),
     );
 
-    if (filtersEdited.autore) {
-      resultsFiltered = resultsFiltered.filter(
-        (element) => element.autore === filtersEdited.autore,
-      );
-    }
-    if (filtersEdited.versioneGreca) {
-      resultsFiltered = resultsFiltered.filter(
-        (element) => element.versioneGreca,
-      );
-    }
-
-    setFilters(filtersEdited);
     setResults(resultsFiltered);
   }
 
@@ -63,27 +30,17 @@ export default function Results({ autori, versioni }) {
             placeholder="Ricerca la tua versione"
           ></input>
         </div>
-        <div
-          onClick={handleFiltersShow}
-          className={`flex cursor-pointer items-center justify-center gap-2 p-2 ${!_.isEqual(filters, filterInitialState) && "bg-purple"}`}
-        >
+        <div className="flex items-center justify-center gap-2 p-2">
           <p className="font-semibold text-white">{results.length}</p>
-          <IoFilterSharp className="fill-white" size={18} />
+          <MdLibraryBooks className="fill-white" size={18} />
         </div>
       </div>
-      {filtersShow && (
-        <Filter
-          autori={autori}
-          filters={filters}
-          handleFilters={handleFilters}
-        />
-      )}
       <div className="flex max-h-52 flex-col divide-y-[1px] divide-cardBorder overflow-y-scroll">
         {results.length > 0 ? (
           results.slice(0, 50).map((element) => {
             return (
               <Link
-                className="p-2"
+                className="p-2 hover:bg-cardBackground/80 transition-colors"
                 key={element.id}
                 href={`/${btoa(element.id)}`}
               >

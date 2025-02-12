@@ -1,10 +1,10 @@
 import { getAutori, getVersioni } from "@/lib/versioni";
 
 import { Suspense } from "react";
-import Results from "./results";
 import Loading from "@/app/loading";
+import VersioniResults from "./VersioniResults";
 
-async function GetResults() {
+async function GetVersioniResults() {
   const autori = await getAutori();
   const versioni = await getVersioni();
 
@@ -18,10 +18,10 @@ async function GetResults() {
     return 0;
   });
 
-  return <Results autori={autori} versioni={versioni} />;
+  return <VersioniResults autori={autori} versioni={versioni} />;
 }
 
-export default async function RicercaVersione() {
+export default async function RicercaVersioneWrapper() {
   return (
     <div className="rounded border border-cardBorder bg-cardBackground">
       <div className="border-b border-cardBorder p-2">
@@ -30,7 +30,7 @@ export default async function RicercaVersione() {
         </p>
       </div>
       <Suspense fallback={<Loading padding={true} />}>
-        <GetResults />
+        <GetVersioniResults />
       </Suspense>
     </div>
   );
