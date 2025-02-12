@@ -29,13 +29,7 @@ export default async function RicercaVersione() {
           Trova la tua versione
         </p>
       </div>
-      <Suspense
-        fallback={
-          <div className="py-2">
-            <Loading />
-          </div>
-        }
-      >
+      <Suspense fallback={<Loading padding={true} />}>
         <GetResults />
       </Suspense>
     </div>

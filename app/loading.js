@@ -1,6 +1,10 @@
-export default function Loading() {
+export default function Loading({ padding }) {
   return (
-    <div role="status" className="flex justify-center">
+    <div
+      role="status"
+      className="flex justify-center"
+      style={{ padding: padding ? "0.5rem" : null }}
+    >
       <svg
         aria-hidden="true"
         className="h-7 w-7 animate-spin fill-purple text-cardBackground"

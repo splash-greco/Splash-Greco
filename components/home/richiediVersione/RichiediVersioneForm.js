@@ -46,80 +46,68 @@ export default function RichiediVersioneForm() {
       });
   }
 
-  if (loading)
-    return (
-      <div className="py-2">
-        <Loading />
-      </div>
-    );
+  if (loading) return <Loading padding={true} />;
 
   if (!user) return <RichiediVersioneNoAccount />;
   if (user && !user.emailVerified) return <RichiediVersioneNoVerified />;
 
   return (
-    <div className="rounded border border-cardBorder bg-cardBackground">
-      <div className="border-b border-cardBorder p-2">
-        <p className="text-center font-semibold text-white">
-          Richiedi la tua versione
-        </p>
+    <form
+      onSubmit={handleSubmit(clientAction)}
+      className="mx-auto flex min-h-32 flex-col items-center gap-y-3 px-2 py-4 sm:max-w-[60%]"
+    >
+      <div className="flex w-full flex-col justify-start space-y-1">
+        <label htmlFor="titolo" className="text-white">
+          Titolo
+        </label>
+        <input
+          id="titolo"
+          {...register("titolo")}
+          placeholder="Titolo*"
+          className="rounded border border-cardBorder bg-cardBackground p-2 text-white outline-none"
+        />
+        {errors.titolo?.message && (
+          <p className="text-sm text-red">{errors.titolo?.message}</p>
+        )}
       </div>
-      <form
-        onSubmit={handleSubmit(clientAction)}
-        className="mx-auto flex min-h-32 flex-col items-center gap-y-3 px-2 py-4 sm:max-w-[60%]"
+      <div className="flex w-full flex-col justify-start space-y-1">
+        <label htmlFor="autore" className="text-white">
+          Autore
+        </label>
+        <input
+          id="autore"
+          {...register("autore")}
+          placeholder="Autore"
+          className="rounded border border-cardBorder bg-cardBackground p-2 text-white outline-none"
+        />
+        {errors.autore?.message && (
+          <p className="text-sm text-red">{errors.autore?.message}</p>
+        )}
+      </div>
+      <div className="flex w-full flex-col justify-start space-y-1">
+        <label htmlFor="libro" className="text-white">
+          Libro di testo
+        </label>
+        <input
+          id="libro"
+          {...register("libro")}
+          placeholder="Libro di testo*"
+          className="rounded border border-cardBorder bg-cardBackground p-2 text-white outline-none"
+        />
+        {errors.libro?.message && (
+          <p className="text-sm text-red">{errors.libro?.message}</p>
+        )}
+      </div>
+      <p className="text-sm text-white">
+        Riceverai una email quando sarà pronta
+      </p>
+      <button
+        aria-disabled={pending}
+        className={`w-full rounded p-2 font-semibold text-white`}
+        style={{ backgroundColor: !pending ? "#5d69be" : "#5d69be80" }}
       >
-        <div className="flex w-full flex-col justify-start space-y-1">
-          <label htmlFor="titolo" className="text-white">
-            Titolo
-          </label>
-          <input
-            id="titolo"
-            {...register("titolo")}
-            placeholder="Titolo*"
-            className="rounded border border-cardBorder bg-cardBackground p-2 text-white outline-none"
-          />
-          {errors.titolo?.message && (
-            <p className="text-sm text-red">{errors.titolo?.message}</p>
-          )}
-        </div>
-        <div className="flex w-full flex-col justify-start space-y-1">
-          <label htmlFor="autore" className="text-white">
-            Autore
-          </label>
-          <input
-            id="autore"
-            {...register("autore")}
-            placeholder="Autore"
-            className="rounded border border-cardBorder bg-cardBackground p-2 text-white outline-none"
-          />
-          {errors.autore?.message && (
-            <p className="text-sm text-red">{errors.autore?.message}</p>
-          )}
-        </div>
-        <div className="flex w-full flex-col justify-start space-y-1">
-          <label htmlFor="libro" className="text-white">
-            Libro di testo
-          </label>
-          <input
-            id="libro"
-            {...register("libro")}
-            placeholder="Libro di testo*"
-            className="rounded border border-cardBorder bg-cardBackground p-2 text-white outline-none"
-          />
-          {errors.libro?.message && (
-            <p className="text-sm text-red">{errors.libro?.message}</p>
-          )}
-        </div>
-        <p className="text-sm text-white">
-          Riceverai una email quando sarà pronta
-        </p>
-        <button
-          aria-disabled={pending}
-          className={`w-full rounded p-2 font-semibold text-white`}
-          style={{ backgroundColor: !pending ? "#5d69be" : "#5d69be80" }}
-        >
-          {!pending ? "Richiedi" : <Loading />}
-        </button>
-      </form>
-    </div>
+        {!pending ? "Richiedi" : <Loading />}
+      </button>
+    </form>
   );
 }

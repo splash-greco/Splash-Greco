@@ -1,12 +1,21 @@
 import { getVersione } from "@/lib/versioni";
 import Footer from "@/components/footer";
-import CardVersioni from "@/components/versione/cardVersioni";
-import BannerDonazioni from "@/components/versione/bannerDonazioni";
+import { notFound } from "next/navigation";
+import VersioneInfo from "@/components/versione/VersioneInfo";
+import VersioneCard from "@/components/versione/VersioneCard";
+import BannerDonazione from "@/components/versione/BannerDonazione";
 
 export async function generateMetadata({ params }) {
-  const versione = await getVersione(
-    atob(decodeURIComponent(params.idVersione)),
-  );
+  let decodedId;
+  try {
+    decodedId = atob(decodeURIComponent(params.idVersione));
+  } catch (error) {
+    notFound();
+  }
+
+  const versione = await getVersione(decodedId);
+  if (!versione) notFound();
+
   return {
     title: `${versione.titolo} | Splash Greco`,
     description: `${versione.versioneGreca ? versione.versioneGreca.slice(0, 70) + " | " : ""}${versione.versioneTradotta.slice(0, 70)}`,
@@ -14,32 +23,34 @@ export async function generateMetadata({ params }) {
   };
 }
 export default async function Versione({ params }) {
-  const versione = await getVersione(
-    atob(decodeURIComponent(params.idVersione)),
-  );
+  let decodedId;
+  try {
+    decodedId = atob(decodeURIComponent(params.idVersione));
+  } catch (error) {
+    notFound();
+  }
+
+  const versione = await getVersione(decodedId);
+  if (!versione) notFound();
 
   return (
     <div className="flex flex-col space-y-4">
-      <div>
-        <p className="text-center text-lg font-semibold text-white">
-          {versione.titolo}
-        </p>
-        <p className="text-center text-sm text-gray">
-          {versione.autore ? versione.autore : "Autore sconosciuto"}
-          {versione.libro && ", " + versione.libro}
-        </p>
-      </div>
-      <CardVersioni
-        traduzione="Greca"
+      <VersioneInfo
+        titolo={versione.titolo}
+        autore={versione.autore}
+        libro={versione.libro}
+      />
+      <VersioneCard
+        label="Versione Greca"
         versione={
           versione.versioneGreca
             ? versione.versioneGreca
             : "Versione Greca non disponibile."
         }
       />
-      <BannerDonazioni />
-      <CardVersioni
-        traduzione="Tradotta"
+      <BannerDonazione />
+      <VersioneCard
+        label="Versione Tradotta"
         versione={versione.versioneTradotta}
       />
       <Footer />
