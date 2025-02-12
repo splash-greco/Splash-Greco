@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { createRichiesta } from "@/lib/actions";
+import { createRichiesta, sendTelegramMessage } from "@/lib/actions";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { string, z } from "zod";
@@ -35,6 +35,9 @@ export default function RichiediVersioneForm() {
         "Richiesta inviata con successo!\n\nStiamo lavorando per fornirti la versione richiesta.",
         "success",
       );
+
+      const message = `📜 Richiesta di Traduzione\n\n🔹 Titolo: ${formData.titolo}\n🔹 Autore: ${formData.autore || "Autore sconosciuto"}\n🔹 Libro di testo: ${formData.libro}\n\n✍️ Se conosci la traduzione, condividila nei commenti per aiutare la community!`;
+      await sendTelegramMessage(message);
       reset();
     } catch (error) {
       showToast(error.message, "error");

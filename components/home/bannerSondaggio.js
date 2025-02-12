@@ -1,6 +1,6 @@
 "use client";
 
-import { voteSondaggio } from "@/lib/actions";
+import { sendTelegramMessage, voteSondaggio } from "@/lib/actions";
 import { showToast } from "@/lib/toastUtils";
 import React, { useEffect, useState } from "react";
 function SceltaPossibile({ text, index, currentVote, onClick }) {
@@ -34,6 +34,9 @@ export default function BannerSondaggio() {
 
     try {
       await voteSondaggio(newVote, currentVote, "telegram");
+
+      const message = `📊 Nuovo voto al sondaggio: ${options[newVote]}`;
+      await sendTelegramMessage(message);
     } catch (error) {
       showToast("Errore durante la votazione", "error");
     } finally {
