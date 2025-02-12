@@ -1,5 +1,3 @@
-"use client";
-
 import { FaUserCircle, FaHome } from "react-icons/fa";
 import Link from "next/link";
 
