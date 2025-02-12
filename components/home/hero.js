@@ -20,12 +20,6 @@ export default function Hero() {
           >
             Supportaci
           </Link>
-          <Link
-            href="/feedback"
-            className="rounded-md bg-cardBackground p-2 font-semibold transition-colors hover:bg-cardBackground/80"
-          >
-            Feedback
-          </Link>
         </div>
       </div>
       <Image

@@ -1,8 +1,8 @@
 import { getAutori, getVersioni } from "@/lib/versioni";
 
 import { Suspense } from "react";
-import Caricamento from "../../UI/caricamento";
 import Results from "./results";
+import Loading from "@/app/loading";
 
 async function GetResults() {
   const autori = await getAutori();
@@ -31,8 +31,8 @@ export default async function RicercaVersione() {
       </div>
       <Suspense
         fallback={
-          <div className="py-4">
-            <Caricamento />
+          <div className="py-2">
+            <Loading />
           </div>
         }
       >

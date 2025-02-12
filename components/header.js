@@ -1,12 +1,9 @@
 "use client";
+
 import { FaUserCircle, FaHome } from "react-icons/fa";
 import Link from "next/link";
-import { useAuthState } from "react-firebase-hooks/auth";
-import { auth } from "@/app/firebase/config";
 
 export default function Header() {
-  const [user] = useAuthState(auth);
-
   return (
     <header className="rounded border border-cardBorder bg-cardBackground p-2">
       <div className="flex items-center justify-between">
@@ -14,7 +11,7 @@ export default function Header() {
           Splash Greco
         </Link>
         <div className="flex items-center gap-x-2">
-          <Link href={user ? "/account" : "/login"}>
+          <Link href={"/auth/login"}>
             <FaUserCircle size={22} className="cursor-pointer fill-white" />
           </Link>
           <Link href={"/"}>

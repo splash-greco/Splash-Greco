@@ -1,16 +1,25 @@
 "use client";
-import AccountActions from "@/components/authentication/account/accountActions";
-import AccountData from "@/components/authentication/account/accountData";
-import { auth } from "../firebase/config";
+
+import { auth } from "../../lib/firebaseConfig";
 import { useAuthState } from "react-firebase-hooks/auth";
-import Caricamento from "@/components/UI/caricamento";
-import Login from "../login/page";
+import Loading from "../loading";
+import { useRouter } from "next/navigation";
+import AccountInfo from "@/components/account/AccountInfo";
+import { useEffect } from "react";
+import AccountSettings from "@/components/account/AccountSettings";
 
 export default function Account() {
+  const router = useRouter();
   const [user, loading] = useAuthState(auth);
 
-  if (loading) return <Caricamento />;
-  if (!user) return <Login />;
+  useEffect(() => {
+    if (!user) {
+      // Fai il redirect solo dopo che l'utente è stato autenticato
+      router.replace("/auth/login");
+    }
+  }, [user, router]);
+
+  if (loading) return <Loading />;
 
   return (
     <div className="rounded border border-cardBorder bg-cardBackground">
@@ -20,11 +29,11 @@ export default function Account() {
       <div className="mx-auto space-y-2 p-2 sm:max-w-[60%]">
         <div className="space-y-1">
           <p className="font-semibold text-white">Informazioni account</p>
-          <AccountData user={user} />
+          <AccountInfo user={user} />
         </div>
         <div className="space-y-1">
-          <p className="font-semibold text-white">Azioni account</p>
-          <AccountActions />
+          <p className="font-semibold text-white">Impostazioni account</p>
+          <AccountSettings />
         </div>
       </div>
     </div>
