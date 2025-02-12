@@ -1,9 +1,6 @@
 import { format } from "@formkit/tempo";
 
 export default function AccountInfo({ user }) {
-  const l = "it";
-  const dataCreazione = new Date(user?.metadata.creationTime);
-  
   return (
     <div className="flex flex-col gap-2">
       <div className="rounded border border-cardBorder bg-cardBackground p-2">
@@ -22,7 +19,7 @@ export default function AccountInfo({ user }) {
           Data di creazione dell'account
         </p>
         <p className="capitalize text-white">
-          {user && format(dataCreazione, "DD MMMM YYYY", l)}
+          {user && format(new Date(user?.metadata.creationTime))}
         </p>
       </div>
     </div>

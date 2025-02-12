@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-
 import { createRichiesta } from "@/lib/actions";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -30,21 +29,18 @@ export default function RichiediVersioneForm() {
 
   async function clientAction(formData) {
     setPending(true);
-    createRichiesta({ ...formData, email: user.email })
-      .then((result) => {
-        if (!result.error) {
-          showToast(
-            "Richiesta inviata con successo!\n\nStiamo lavorando per fornirti la versione richiesta.",
-            "success",
-          );
-          reset();
-        } else {
-          showToast(result.error, "error");
-        }
-      })
-      .finally(() => {
-        setPending(false);
-      });
+    try {
+      await createRichiesta({ ...formData, email: user.email });
+      showToast(
+        "Richiesta inviata con successo!\n\nStiamo lavorando per fornirti la versione richiesta.",
+        "success",
+      );
+      reset();
+    } catch (error) {
+      showToast(error.message, "error");
+    } finally {
+      setPending(false);
+    }
   }
 
   if (loading) return <Loading padding={true} />;
