@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { string, z } from "zod";
 import { useState } from "react";
-import { getErrorToast } from "@/lib/getToast";
+import { showToast } from "@/lib/toastUtils";
 import { login } from "@/lib/auth";
 import Loading from "@/app/loading";
 
@@ -31,7 +31,7 @@ export default function LoginForm() {
     try {
       await login(formData.email, formData.password);
     } catch (error) {
-      getErrorToast(error.message);
+      showToast(error.message, "error");
     } finally {
       setPending(false);
     }

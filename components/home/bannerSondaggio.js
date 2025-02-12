@@ -1,7 +1,7 @@
 "use client";
 
 import { voteSondaggio } from "@/lib/actions";
-import { getErrorToast, getIconToast } from "@/lib/getToast";
+import { showToast } from "@/lib/toastUtils";
 import React, { useEffect, useState } from "react";
 function SceltaPossibile({ text, index, currentVote, onClick }) {
   return (
@@ -35,14 +35,15 @@ export default function BannerSondaggio() {
     try {
       await voteSondaggio(newVote, currentVote, "telegram");
     } catch (error) {
-      getErrorToast("Errore durante la votazione");
+      showToast("Errore durante la votazione", "error");
     } finally {
       localStorage.setItem("votoSondaggioTelegram", newVote);
       setCurrentVote(newVote);
 
       if (newVote == 0)
-        getIconToast(
+        showToast(
           "Grazie per il tuo voto!\n\nOra passa parola: più persone votano, più il canale diventa realtà!",
+          "info",
           "🚀",
         );
     }
@@ -64,7 +65,9 @@ export default function BannerSondaggio() {
             <div>
               <p className="font-semibold text-white">Sondaggio anonimo 👋🏻</p>
               <p className="text-white">
-                Saresti interessat* ad un canale Telegram gratuito per scambiare versioni ed esercizi con altri studenti e rimanere aggiornat* sulle nuove versioni aggiunte al sito?
+                Saresti interessat* ad un canale Telegram gratuito per scambiare
+                versioni ed esercizi con altri studenti e rimanere aggiornat*
+                sulle nuove versioni aggiunte al sito?
               </p>
             </div>
             {options.map((element, index) => {

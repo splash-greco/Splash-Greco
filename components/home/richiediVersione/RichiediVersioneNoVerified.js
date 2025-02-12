@@ -1,5 +1,5 @@
 import { triggerVerificationEmail } from "@/lib/auth";
-import { getErrorToast, getIconToast } from "@/lib/getToast";
+import { showToast } from "@/lib/toastUtils";
 import Image from "next/image";
 import React from "react";
 
@@ -7,12 +7,13 @@ export default function RichiediVersioneNoVerified() {
   async function sendEmail() {
     try {
       await triggerVerificationEmail();
-      getIconToast(
+      showToast(
         "Ti abbiamo inviato una email di verifica!\n\nControlla la tua casella di posta e segui le istruzioni per completare la registrazione.",
+        "info",
         "📧",
       );
     } catch (error) {
-      getErrorToast(error.message);
+      showToast(error.message, "error");
     }
   }
 

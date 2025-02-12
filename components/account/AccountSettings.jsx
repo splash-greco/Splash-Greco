@@ -2,7 +2,7 @@
 
 import Loading from "@/app/loading";
 import { deleteAccount, logout } from "@/lib/auth";
-import { getErrorToast } from "@/lib/getToast";
+import { showToast } from "@/lib/toastUtils";
 import { useState } from "react";
 
 export default function AccountSettings() {
@@ -13,7 +13,7 @@ export default function AccountSettings() {
     try {
       await logout();
     } catch (error) {
-      getErrorToast(error.message);
+      showToast(error.message, "error");
     } finally {
       setPending(false);
     }
@@ -24,7 +24,7 @@ export default function AccountSettings() {
     try {
       await deleteAccount();
     } catch (error) {
-      getErrorToast(error.message);
+      showToast(error.message, "error");
     } finally {
       setPending(false);
     }

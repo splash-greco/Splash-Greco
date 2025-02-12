@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { string, z } from "zod";
 import { useState } from "react";
-import { getErrorToast, getIconToast } from "@/lib/getToast";
+import { showToast } from "@/lib/toastUtils";
 import { register } from "@/lib/auth";
 import Loading from "@/app/loading";
 
@@ -35,12 +35,13 @@ export default function RegisterForm() {
     setPending(true);
     try {
       await register(formData.email, formData.password);
-      getIconToast(
+      showToast(
         "Account creato con successo!\n\nTi abbiamo inviato una email di verifica!",
+        "info",
         "📧",
       );
     } catch (error) {
-      getErrorToast(error.message);
+      showToast(error.message, "error");
     } finally {
       setPending(false);
     }

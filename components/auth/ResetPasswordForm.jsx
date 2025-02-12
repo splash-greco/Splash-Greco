@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { string, z } from "zod";
 import { useState } from "react";
-import { getErrorToast, getIconToast } from "@/lib/getToast";
+import { showToast } from "@/lib/toastUtils";
 import { resetPassword } from "@/lib/auth";
 import Loading from "@/app/loading";
 
@@ -28,12 +28,13 @@ export default function ResetPasswordForm() {
     setPending(true);
     try {
       await resetPassword(formData.email);
-      getIconToast(
+      showToast(
         "Controlla la tua casella di posta e segui le istruzioni per recuperare l'accesso al tuo account.",
+        "info",
         "🔑",
       );
     } catch (error) {
-      getErrorToast(error.message);
+      showToast(error.message, "error");
     } finally {
       setPending(false);
     }

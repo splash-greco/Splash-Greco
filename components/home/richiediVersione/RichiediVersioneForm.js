@@ -8,7 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { string, z } from "zod";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "@/lib/firebaseConfig";
-import { getErrorToast, getSuccessToast } from "@/lib/getToast";
+import { showToast } from "@/lib/toastUtils";
 import Loading from "@/app/loading";
 import RichiediVersioneNoAccount from "./RichiediVersioneNoAccount";
 import RichiediVersioneNoVerified from "./RichiediVersioneNoVerified";
@@ -33,12 +33,13 @@ export default function RichiediVersioneForm() {
     createRichiesta({ ...formData, email: user.email })
       .then((result) => {
         if (!result.error) {
-          getSuccessToast(
+          showToast(
             "Richiesta inviata con successo!\n\nStiamo lavorando per fornirti la versione richiesta.",
+            "success",
           );
           reset();
         } else {
-          getErrorToast(result.error);
+          showToast(result.error, "error");
         }
       })
       .finally(() => {
