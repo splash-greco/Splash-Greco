@@ -27,21 +27,26 @@ export default function BannerSondaggio() {
   const options = ["Si, sono interessato/a ✅", "Non mi interessa ❌"];
   const [currentVote, setCurrentVote] = useState(-1);
   const [visibility, setVisibility] = useState(true);
+  const [pending, setPending] = useState(false);
 
   async function updateVote(newVote) {
     //Se ha rivotato uguale ritorno
+    if (pending) return;
     if (currentVote == newVote) return;
 
+    setPending(true);
+    const oldVote = currentVote;
     try {
+      setCurrentVote(newVote);
       await voteSondaggio(newVote, currentVote, "telegram");
 
       const message = `📊 Nuovo voto al sondaggio: ${options[newVote]}`;
       await sendTelegramMessage(message);
     } catch (error) {
+      setCurrentVote(oldVote);
       showToast("Errore durante la votazione", "error");
     } finally {
       localStorage.setItem("votoSondaggioTelegram", newVote);
-      setCurrentVote(newVote);
 
       if (newVote == 0)
         showToast(
@@ -50,6 +55,7 @@ export default function BannerSondaggio() {
           "🚀",
         );
     }
+    setPending(false);
   }
 
   useEffect(() => {
