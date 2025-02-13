@@ -39,22 +39,29 @@ export default function BannerSondaggio() {
     try {
       setCurrentVote(newVote);
       await voteSondaggio(newVote, currentVote, "telegram");
-
-      const message = `📊 Nuovo voto al sondaggio: ${options[newVote]}`;
-      await sendTelegramMessage(message);
-    } catch (error) {
-      setCurrentVote(oldVote);
-      showToast("Errore durante la votazione", "error");
-    } finally {
       localStorage.setItem("votoSondaggioTelegram", newVote);
-
-      if (newVote == 0)
+      if (newVote == 0 && newVote == currentVote)
         showToast(
           "Grazie per il tuo voto!\n\nOra passa parola: più persone votano, più il canale diventa realtà!",
           "info",
           "🚀",
         );
+    } catch (error) {
+      setCurrentVote(oldVote);
+      localStorage.setItem("votoSondaggioTelegram", oldVote);
+      showToast("Errore durante la votazione", "error");
+
+      return;
     }
+
+    // Invio il messaggio su telegram se il voto è andato a buon fine
+    try {
+      const message = `📊 Nuovo voto al sondaggio: ${options[newVote]}`;
+      await sendTelegramMessage(message);
+    } catch (error) {
+      console.log(error.message);
+    }
+
     setPending(false);
   }
 
