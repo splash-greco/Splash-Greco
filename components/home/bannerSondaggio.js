@@ -67,7 +67,7 @@ export default function BannerSondaggio() {
 
   useEffect(() => {
     setVisibility(false);
-    if (new Date() < new Date("2025-02-15")) setVisibility(true);
+    if (new Date() < new Date("2025-02-20")) setVisibility(true);
 
     const votoSondaggioTelegram = localStorage.getItem("votoSondaggioTelegram");
     if (votoSondaggioTelegram) setCurrentVote(votoSondaggioTelegram);
@@ -98,7 +98,7 @@ export default function BannerSondaggio() {
               );
             })}
             <p className="text-center text-xs font-semibold text-gray">
-              Il sondaggio terminerà il 15 Febbraio 2025
+              Il sondaggio terminerà il 20 Febbraio 2025
             </p>
           </div>
         </div>
