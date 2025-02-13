@@ -23,6 +23,8 @@ module.exports = {
       black: "#151515",
       donationBackground: "#58815785",
       donationBorder: "#a3b18a90",
+      reportBackground: "#FFB22C90",
+      reportBorder: "#FFB22C",
       transparent: "#00000000",
     },
   },
