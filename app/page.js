@@ -2,7 +2,7 @@ import RichiediVersioneWrapper from "@/components/home/richiediVersione/Richiedi
 import RicercaVersioneWrapper from "@/components/home/ricercaVersione/RicercaVersioneWrapper";
 import BannerTelegram from "@/components/home/BannerTelegram";
 import Hero from "@/components/home/Hero";
-import Footer from "@/components/Footer";
+import Footer from "@/components/footer";
 
 export default function Home() {
   return (

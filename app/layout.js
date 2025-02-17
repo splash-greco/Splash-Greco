@@ -2,7 +2,7 @@ import { Montserrat } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import Header from "@/components/Header";
+import Header from "@/components/header";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
