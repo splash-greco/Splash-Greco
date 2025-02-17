@@ -25,6 +25,8 @@ module.exports = {
       donationBorder: "#a3b18a90",
       reportBackground: "#FFB22C90",
       reportBorder: "#FFB22C",
+      telegramBackground: "#24A1DE85",
+      telegramBorder: "#24A1DE",
       transparent: "#00000000",
     },
   },

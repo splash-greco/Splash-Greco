@@ -32,7 +32,7 @@ export default function RichiediVersioneForm() {
     try {
       await createRichiesta({ ...formData, email: user.email });
       showToast(
-        "Richiesta inviata con successo!\n\nStiamo lavorando per fornirti la versione richiesta.",
+        "Richiesta salvata e inviata su Telegram! 🔔 \n\nEntra nel canale per ricevere la risposta in tempo reale.",
         "success",
       );
 
@@ -98,9 +98,6 @@ export default function RichiediVersioneForm() {
           <p className="text-sm text-red">{errors.libro?.message}</p>
         )}
       </div>
-      <p className="text-sm text-white">
-        Riceverai una email quando sarà pronta
-      </p>
       <button
         aria-disabled={pending}
         className={`w-full rounded p-2 font-semibold text-white`}
@@ -108,6 +105,16 @@ export default function RichiediVersioneForm() {
       >
         {!pending ? "Richiedi" : <Loading />}
       </button>
+      <p className="text-center text-sm text-white">
+        <span>Riceverai la risposta in tempo reale su</span>{" "}
+        <a
+          className="font-semibold text-telegramBorder"
+          href="https://t.me/+NJaMbLxLqPJhOTA0"
+        >
+          Telegram
+        </a>
+        <span>, appena possibile sarà aggiunta al sito.</span>
+      </p>
     </form>
   );
 }

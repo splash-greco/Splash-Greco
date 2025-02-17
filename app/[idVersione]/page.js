@@ -1,10 +1,11 @@
 import { getVersione } from "@/lib/versioni";
-import Footer from "@/components/footer";
+import Footer from "@/components/Footer";
 import { notFound } from "next/navigation";
 import VersioneInfo from "@/components/versione/VersioneInfo";
 import VersioneCard from "@/components/versione/VersioneCard";
 import BannerDonazione from "@/components/versione/BannerDonazione";
 import BannerSegnalazione from "@/components/versione/BannerSegnalazione";
+import BannerTelegram from "@/components/versione/BannerTelegram";
 
 export async function generateMetadata({ params }) {
   let decodedId;
@@ -54,7 +55,12 @@ export default async function Versione({ params }) {
         label="Versione Tradotta"
         versione={versione.versioneTradotta}
       />
-      <BannerSegnalazione titolo={versione.titolo} autore={versione.autore} libro={versione.libro}/>
+      <BannerTelegram />
+      <BannerSegnalazione
+        titolo={versione.titolo}
+        autore={versione.autore}
+        libro={versione.libro}
+      />
       <Footer />
     </div>
   );

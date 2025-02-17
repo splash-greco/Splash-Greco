@@ -5,10 +5,7 @@ export default function BannerDonazione() {
     <div className="rounded border border-donationBorder bg-donationBackground p-2">
       <div className="flex items-center justify-between space-x-2">
         <div>
-          <p className="font-semibold text-white">
-            <span className="underline">Supporta Splash Greco</span>
-            <span> ☕️</span>
-          </p>
+          <p className="font-semibold text-white">Supporta Splash Greco ☕️</p>
           <p className="text-sm text-white">
             Hai trovato la tua versione? Considera l'idea di offrirci un caffè!
           </p>

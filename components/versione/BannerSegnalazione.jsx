@@ -8,12 +8,11 @@ export default function BannerSegnalazione({ titolo, autore, libro }) {
   );
 
   return (
-    <div className="border-reportBorder bg-reportBackground rounded border p-2">
+    <div className="rounded border border-reportBorder bg-reportBackground p-2">
       <div className="flex items-center justify-between space-x-2">
         <div>
           <p className="font-semibold text-white">
-            <span className="underline">La traduzione non è corretta?</span>
-            <span> 🛠</span>
+            La traduzione non è corretta? 🛠
           </p>
           <p className="text-sm text-white">
             <span>
