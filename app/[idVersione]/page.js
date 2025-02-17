@@ -1,11 +1,11 @@
 import { getVersione } from "@/lib/versioni";
-import Footer from "@/components/Footer";
 import { notFound } from "next/navigation";
 import VersioneInfo from "@/components/versione/VersioneInfo";
 import VersioneCard from "@/components/versione/VersioneCard";
 import BannerDonazione from "@/components/versione/BannerDonazione";
 import BannerSegnalazione from "@/components/versione/BannerSegnalazione";
 import BannerTelegram from "@/components/versione/BannerTelegram";
+import Footer from "@/components/Footer";
 
 export async function generateMetadata({ params }) {
   let decodedId;
