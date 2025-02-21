@@ -108,7 +108,7 @@ export default function RichiediVersioneForm() {
       <p className="text-center text-sm text-white">
         <span>Riceverai la risposta in tempo reale su</span>{" "}
         <a
-          className="font-semibold text-telegramBorder"
+          className="font-semibold text-telegramBorder underline"
           href="https://t.me/+NJaMbLxLqPJhOTA0"
         >
           Telegram

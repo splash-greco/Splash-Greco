@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import VersioneInfo from "@/components/versione/VersioneInfo";
 import VersioneCard from "@/components/versione/VersioneCard";
 import BannerDonazione from "@/components/versione/BannerDonazione";
-import BannerSegnalazione from "@/components/versione/BannerSegnalazione";
 import BannerTelegram from "@/components/versione/BannerTelegram";
 import Footer from "@/components/footer";
 
@@ -49,18 +48,23 @@ export default async function Versione({ params }) {
             ? versione.versioneGreca
             : "Versione Greca non disponibile."
         }
+        reportObject={{
+          titolo: versione.titolo,
+          autore: versione.autore,
+          libro: versione.libro,
+        }}
       />
       <BannerDonazione />
       <VersioneCard
         label="Versione Tradotta"
         versione={versione.versioneTradotta}
+        reportObject={{
+          titolo: versione.titolo,
+          autore: versione.autore,
+          libro: versione.libro,
+        }}
       />
       <BannerTelegram />
-      <BannerSegnalazione
-        titolo={versione.titolo}
-        autore={versione.autore}
-        libro={versione.libro}
-      />
       <Footer />
     </div>
   );

@@ -10,12 +10,12 @@ export default function BannerDonazione() {
             Hai trovato la tua versione? Considera l'idea di offrirci un caffè!
           </p>
         </div>
-        <Link
-          className="rounded border border-donationBorder bg-donationBackground/100 px-2 py-1 shadow-sm"
+        <a
+          className="whitespace-nowrap rounded border border-donationBorder bg-donationBackground/100 px-2 py-1 font-semibold text-white shadow-sm text-sm"
           href="https://ko-fi.com/splashgreco"
         >
-          <p className="whitespace-nowrap font-semibold text-white">Dona 1€</p>
-        </Link>
+          Dona 1€
+        </a>
       </div>
     </div>
   );
