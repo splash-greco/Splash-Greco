@@ -48,7 +48,7 @@ export default function LoginForm() {
       <div className="mx-auto p-2 pb-0 sm:max-w-[60%] flex flex-col space-y-2">
         <button
           onClick={signInWithGoogle}
-          className="flex w-full items-center justify-center gap-1 rounded bg-white py-1"
+          className="flex w-full items-center justify-center gap-1 rounded bg-white py-1 text-sm"
         >
           <Image
             priority
