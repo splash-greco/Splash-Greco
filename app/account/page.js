@@ -1,25 +1,16 @@
 "use client";
 
-import { auth } from "../../lib/firebaseConfig";
-import { useAuthState } from "react-firebase-hooks/auth";
-import Loading from "../loading";
-import { useRouter } from "next/navigation";
 import AccountInfo from "@/components/account/AccountInfo";
-import { useEffect } from "react";
 import AccountSettings from "@/components/account/AccountSettings";
+import Login from "../auth/login/page";
+import { useAuth } from "@/store/AuthContext";
+import Loading from "../loading";
 
 export default function Account() {
-  const router = useRouter();
-  const [user, loading] = useAuthState(auth);
-
-  useEffect(() => {
-    if (!user) {
-      // Fai il redirect solo dopo che l'utente è stato autenticato
-      router.replace("/auth/login");
-    }
-  }, [user, router]);
+  const { user, loading } = useAuth();
 
   if (loading) return <Loading />;
+  if (!user) return <Login />;
 
   return (
     <div className="rounded border border-cardBorder bg-cardBackground">

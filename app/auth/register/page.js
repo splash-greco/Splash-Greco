@@ -1,24 +1,15 @@
 "use client";
 
-import { auth } from "../../../lib/firebaseConfig";
-import { useAuthState } from "react-firebase-hooks/auth";
-import Loading from "@/app/loading";
-import { useRouter } from "next/navigation";
 import RegisterForm from "@/components/auth/RegisterForm";
-import { useEffect } from "react";
+import { useAuth } from "@/store/AuthContext";
+import Account from "@/app/account/page";
+import Loading from "@/app/loading";
 
 export default function Register() {
-  const router = useRouter();
-  const [user, loading] = useAuthState(auth);
+  const { user, laoding } = useAuth();
 
-  useEffect(() => {
-    if (user) {
-      // Fai il redirect solo dopo che l'utente è stato autenticato
-      router.replace("/account");
-    }
-  }, [user, router]);
-  
-  if (loading) return <Loading />;
-  
+  if(laoding) return <Loading/>
+  if (user) return <Account />;
+
   return <RegisterForm />;
 }

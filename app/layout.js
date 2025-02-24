@@ -3,6 +3,7 @@ import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Header from "@/components/header";
+import { AuthProvider } from "@/store/AuthContext";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -26,13 +27,15 @@ export default async function RootLayout({ children }) {
         />
         <meta name="google-adsense-account" content="ca-pub-4396867089428895" />
       </head>
-      <body
-        className={`${montserrat.className} mx-auto flex flex-col space-y-6 p-3 selection:bg-purple sm:max-w-[768px]`}
-      >
-        <Header />
-        {children}
-        <Toaster position="top-center" />
-      </body>
+      <AuthProvider>
+        <body
+          className={`${montserrat.className} mx-auto flex flex-col space-y-6 p-3 selection:bg-purple sm:max-w-[768px]`}
+        >
+          <Header />
+          {children}
+          <Toaster position="top-center" />
+        </body>
+      </AuthProvider>
       <GoogleAnalytics gaId="G-F3GJWJFT6J" />
     </html>
   );

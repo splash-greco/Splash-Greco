@@ -5,12 +5,11 @@ import { createRichiesta, sendTelegramMessage } from "@/lib/actions";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { string, z } from "zod";
-import { useAuthState } from "react-firebase-hooks/auth";
-import { auth } from "@/lib/firebaseConfig";
 import { showToast } from "@/lib/toastUtils";
 import Loading from "@/app/loading";
 import RichiediVersioneNoAccount from "./RichiediVersioneNoAccount";
 import RichiediVersioneNoVerified from "./RichiediVersioneNoVerified";
+import { useAuth } from "@/store/AuthContext";
 
 const schema = z.object({
   titolo: string().min(1),
@@ -19,7 +18,7 @@ const schema = z.object({
 });
 
 export default function RichiediVersioneForm() {
-  const [user, loading] = useAuthState(auth);
+  const { user, loading } = useAuth();
 
   const [pending, setPending] = useState(false);
   const { register, handleSubmit, formState, reset } = useForm({

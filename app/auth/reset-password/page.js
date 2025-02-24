@@ -1,23 +1,15 @@
 "use client";
-import { auth } from "../../../lib/firebaseConfig";
-import { useAuthState } from "react-firebase-hooks/auth";
-import Loading from "@/app/loading";
+
 import ResetPasswordForm from "@/components/auth/ResetPasswordForm";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useAuth } from "@/store/AuthContext";
+import Account from "@/app/account/page";
+import Loading from "@/app/loading";
 
 export default function ResetPassword() {
-  const router = useRouter();
-  const [user, loading] = useAuthState(auth);
-
-  useEffect(() => {
-    if (user) {
-      // Fai il redirect solo dopo che l'utente è stato autenticato
-      router.replace("/account");
-    }
-  }, [user, router]);
+  const { user, loading } = useAuth();
 
   if (loading) return <Loading />;
+  if (user) return <Account />;
 
   return <ResetPasswordForm />;
 }
