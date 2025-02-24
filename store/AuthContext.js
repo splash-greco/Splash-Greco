@@ -6,6 +6,7 @@ import { auth } from '../lib/firebaseConfig';
 
 const AuthContext = createContext();
 
+// Context utilizzato per la gestione dello stato dell'utente
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
