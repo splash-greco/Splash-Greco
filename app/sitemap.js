@@ -7,7 +7,7 @@ export default async function sitemap() {
     url: `https://www.splash-greco.it/${btoa(element.id)}`,
     lastModified: new Date(),
     changeFrequency: "monthly",
-    priority: 0.8,
+    priority: 1,
   }));
 
   return [
