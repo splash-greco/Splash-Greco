@@ -4,7 +4,7 @@ export default async function sitemap() {
   const versioni = await getVersioni();
 
   const versioniPerSitemap = versioni.map((element) => ({
-    url: `https://splashgreco.vercel.app/${btoa(element.id)}`,
+    url: `https://www.splash-greco.it/${btoa(element.id)}`,
     lastModified: new Date(),
     changeFrequency: "monthly",
     priority: 0.8,
@@ -12,7 +12,7 @@ export default async function sitemap() {
 
   return [
     {
-      url: "https://splashgreco.vercel.app/",
+      url: "https://www.splash-greco.it/",
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1,
