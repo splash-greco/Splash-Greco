@@ -11,12 +11,16 @@ import Loading from "@/app/loading";
 
 const schema = z
   .object({
-    email: string().email(),
-    password: string().min(6),
-    repeatPassword: string().min(6),
+    email: string().email("Inserire una email valida"),
+    password: string()
+      .min(6, "La password deve contenere almeno 6 caratteri")
+      .max(15, "La password può contenere al massimo 15 caratteri"),
+    repeatPassword: string()
+      .min(6, "La password deve contenere almeno 6 caratteri")
+      .max(15, "La password può contenere al massimo 15 caratteri"),
   })
   .refine((data) => data.password === data.repeatPassword, {
-    message: "Passwords don't match",
+    message: "Le password non corrispondono",
     path: ["repeatPassword"],
   });
 

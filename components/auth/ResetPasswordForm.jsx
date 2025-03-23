@@ -10,7 +10,7 @@ import { resetPassword } from "@/lib/auth";
 import Loading from "@/app/loading";
 
 const schema = z.object({
-  email: string().email(),
+  email: string().email("Inserire una email valida"),
 });
 
 export default function ResetPasswordForm() {

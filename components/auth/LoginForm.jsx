@@ -11,8 +11,10 @@ import Loading from "@/app/loading";
 import Image from "next/image";
 
 const schema = z.object({
-  email: string().email(),
-  password: string().min(6),
+  email: string().email("Inserire una email valida"),
+  password: string()
+    .min(6, "La password deve contenere almeno 6 caratteri")
+    .max(15, "La password può contenere al massimo 15 caratteri"),
 });
 
 export default function LoginForm() {
@@ -45,7 +47,7 @@ export default function LoginForm() {
           Accedi al tuo account
         </p>
       </div>
-      <div className="mx-auto p-2 pb-0 sm:max-w-[60%] flex flex-col space-y-2">
+      <div className="mx-auto flex flex-col space-y-2 p-2 pb-0 sm:max-w-[60%]">
         <button
           onClick={signInWithGoogle}
           className="flex w-full items-center justify-center gap-1 rounded bg-white py-1 text-sm"

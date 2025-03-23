@@ -20,9 +20,9 @@ const ACCEPTED_IMAGE_TYPES = [
 ];
 
 const schema = z.object({
-  titolo: string().min(1),
+  titolo: string().min(1, "Il titolo della versione è obbligatorio"),
   autore: string(),
-  libro: string().min(1),
+  libro: string().min(1, "Il libro di testo è obbligatorio"),
   fotoTestoGreco: z
     .any()
     .refine(
