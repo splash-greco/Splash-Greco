@@ -4,7 +4,6 @@ import { Toaster } from "react-hot-toast";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Header from "@/components/header";
 import { AuthProvider } from "@/store/AuthContext";
-import Head from "next/head";
 import Script from "next/script";
 
 const montserrat = Montserrat({
@@ -21,7 +20,7 @@ export const metadata = {
 export default async function RootLayout({ children }) {
   return (
     <html lang="it">
-      <Head>
+      <head>
         {/* --- Ezoic Privacy Scripts (caricati prima del header script) --- */}
         <Script
           src="https://cmp.gatekeeperconsent.com/min.js"
@@ -48,7 +47,7 @@ export default async function RootLayout({ children }) {
           content="QiGcqdTSfcoJXKqNPq4Btw669K4d6dQb_d4jC3HLDRM"
         />
         <meta name="google-adsense-account" content="ca-pub-4396867089428895" />
-      </Head>
+      </head>
       <AuthProvider>
         <body
           className={`${montserrat.className} mx-auto flex flex-col space-y-6 p-3 selection:bg-purple sm:max-w-[768px]`}
