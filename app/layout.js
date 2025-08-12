@@ -21,7 +21,7 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="it">
       <head>
-        {/* --- Ezoic Privacy Scripts (caricati prima del header script) --- */}
+        {/* --- Ezoic Privacy Scripts --- */}
         <Script
           src="https://cmp.gatekeeperconsent.com/min.js"
           data-cfasync="false"
