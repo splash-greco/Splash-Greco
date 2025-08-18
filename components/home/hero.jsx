@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FaTelegram } from "react-icons/fa";
 
 export default function Hero() {
   return (
@@ -15,10 +16,11 @@ export default function Hero() {
         </p>
         <div className="flex items-center justify-center gap-x-3 text-white sm:mx-0 sm:justify-start">
           <Link
-            className="rounded-md bg-purple p-2 font-semibold transition-colors hover:bg-purple/80"
+            className="flex gap-2 items-center rounded-md border-telegramBorder bg-telegramBackground/80 p-2 font-semibold transition-colors hover:bg-telegramBackground"
             href="https://ko-fi.com/splashgreco"
           >
-            Supportaci
+            Entra su Telegram
+            <FaTelegram className="size-4"/>
           </Link>
         </div>
       </div>

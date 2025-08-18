@@ -21,26 +21,6 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="it">
       <head>
-        {/* --- Ezoic Privacy Scripts --- */}
-        <Script
-          src="https://cmp.gatekeeperconsent.com/min.js"
-          data-cfasync="false"
-        ></Script>
-        <Script
-          src="https://the.gatekeeperconsent.com/cmp.min.js"
-          data-cfasync="false"
-        ></Script>
-
-        {/* --- Ezoic Header Script --- */}
-        <Script async src="//www.ezojs.com/ezoic/sa.min.js"></Script>
-        <Script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.ezstandalone = window.ezstandalone || {};
-              ezstandalone.cmd = ezstandalone.cmd || [];
-            `,
-          }}
-        />
         <meta name="theme-color" content="#5d69be" />
         <meta
           name="google-site-verification"
