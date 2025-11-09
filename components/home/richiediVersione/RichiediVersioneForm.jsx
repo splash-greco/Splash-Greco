@@ -49,6 +49,9 @@ export default function RichiediVersioneForm() {
   const { errors } = formState;
 
   async function clientAction(formData) {
+    // Richieste temporaneamente disabilitate
+    return;
+
     setPending(true);
     try {
       await createRichiesta({
@@ -70,38 +73,6 @@ export default function RichiediVersioneForm() {
       showToast(error.message, "error");
     } finally {
       setPending(false);
-    }
-  }
-
-  // Deve essere svolto sul client perchè non posso passare un tipo File al server
-  async function sendTelegramRichiesta(formData) {
-    const TELEGRAM_TOKEN = process.env.NEXT_PUBLIC_TELEGRAM_TOKEN;
-    const TELEGRAM_ID = process.env.NEXT_PUBLIC_TELEGRAM_ID; // L'ID del canale o del gruppo dove il bot deve inviare il messaggio
-
-    try {
-      const telegramFormData = new FormData();
-      const caption = `📜 Richiesta di Traduzione\n\n🔹 Titolo: ${formData.titolo}\n🔹 Autore: ${formData.autore || "Autore sconosciuto"}\n🔹 Libro di testo: ${formData.libro}\n\n✍️ Se conosci la traduzione, condividila nei commenti per aiutare la community!`;
-
-      telegramFormData.append("chat_id", TELEGRAM_ID);
-      telegramFormData.append("photo", formData.fotoTestoGreco[0]);
-      telegramFormData.append("caption", caption);
-
-      const response = await fetch(
-        `https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendPhoto`,
-        {
-          method: "POST",
-          body: telegramFormData,
-        },
-      );
-
-      if (response.ok) {
-        return { status: "success" };
-      } else {
-        throw new Error("Telegram API error");
-      }
-    } catch (error) {
-      console.error("Error sending message to Telegram:", error);
-      return { status: "error", error: error.message };
     }
   }
 
@@ -174,12 +145,17 @@ export default function RichiediVersioneForm() {
       </div>
       <button
         aria-disabled={pending}
-        className={`w-full rounded p-2 font-semibold text-white`}
+        className={`w-full rounded p-2 font-semibold text-white opacity-50`}
         style={{ backgroundColor: !pending ? "#5d69be" : "#5d69be80" }}
+        disabled={true}
       >
         {!pending ? "Richiedi" : <Loading />}
       </button>
-      <p className="text-center text-sm text-white">
+      <p className="text-yellow text-center text-sm">
+        Le richieste di traduzione non sono al momento disponibili per assenza
+        di traduttori attivi.
+      </p>
+      {/* <p className="text-center text-sm text-white">
         <span>Riceverai la risposta in tempo reale su</span>{" "}
         <a
           className="font-semibold text-telegramBorder underline"
@@ -188,7 +164,7 @@ export default function RichiediVersioneForm() {
           Telegram
         </a>
         <span>, appena possibile sarà aggiunta al sito.</span>
-      </p>
+      </p> */}
     </form>
   );
 }

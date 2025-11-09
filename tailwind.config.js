@@ -20,6 +20,7 @@ module.exports = {
       purple: "#5d69be",
       gray: "#a8b2bbb9",
       red: "#ff6969c2",
+      yellow: "#FCB53B",
       black: "#151515",
       donationBackground: "#58815785",
       donationBorder: "#a3b18a90",
