@@ -8,8 +8,7 @@ export default function BannerDonazione() {
           Supporta Splash Greco su Ko-fi ☕
         </p>
         <p className="text-white">
-          Splash Greco non ha pubblicità e non genera alcun guadagno. Aiutaci a
-          mantenere vivo il progetto e a renderlo sempre migliore!
+          Aiutaci a mantenere vivo il progetto e a renderlo sempre migliore!
         </p>
       </div>
       <p className="mb-1 text-white">

@@ -26,7 +26,20 @@ export default async function RootLayout({ children }) {
           name="google-site-verification"
           content="QiGcqdTSfcoJXKqNPq4Btw669K4d6dQb_d4jC3HLDRM"
         />
+
         <meta name="monetag" content="6810ab889823f144d9a5e0df2c6e3712" />
+        <Script
+          id="monetag-interstitial"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+                (function(s) {
+                  s.dataset.zone = "10180746";
+                  s.src = "https://groleegni.net/vignette.min.js";
+                })([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));
+              `,
+          }}
+        />
       </head>
       <AuthProvider>
         <body
