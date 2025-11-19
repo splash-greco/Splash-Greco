@@ -18,7 +18,7 @@ export default function Hero() {
         <div className="flex items-center justify-center gap-x-3 text-white sm:mx-0 sm:justify-start">
           <Link
             className="flex gap-2 items-center rounded-md border-telegramBorder bg-telegramBackground/80 p-2 font-semibold transition-colors hover:bg-telegramBackground"
-            href="https://t.me/+NJaMbLxLqPJhOTA0"
+            href="https://t.me/addlist/1sE9l226z2JjOWI0"
           >
             Entra su Telegram
             <FaTelegram className="size-4"/>
