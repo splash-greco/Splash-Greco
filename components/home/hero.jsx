@@ -21,7 +21,7 @@ export default function Hero() {
             href="https://t.me/addlist/1sE9l226z2JjOWI0"
           >
             Entra su Telegram
-            <FaTelegram className="size-4"/>
+            <FaTelegram className="size-4" />
           </Link>
         </div>
       </div>
