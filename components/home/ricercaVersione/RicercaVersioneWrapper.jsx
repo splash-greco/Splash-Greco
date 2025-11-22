@@ -5,7 +5,6 @@ import Loading from "@/app/loading";
 import VersioniResults from "./VersioniResults";
 
 async function GetVersioniResults() {
-  const autori = await getAutori();
   const versioni = await getVersioni();
 
   versioni.sort((a, b) => {
@@ -18,7 +17,7 @@ async function GetVersioniResults() {
     return 0;
   });
 
-  return <VersioniResults autori={autori} versioni={versioni} />;
+  return <VersioniResults versioni={versioni} />;
 }
 
 export default async function RicercaVersioneWrapper() {
