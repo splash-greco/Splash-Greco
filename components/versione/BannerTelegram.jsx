@@ -15,7 +15,7 @@ export default function BannerTelegram() {
         </div>
         <a
           className="whitespace-nowrap rounded border border-telegramBorder bg-telegramBackground/100 px-2 py-1 text-sm font-semibold text-white shadow-sm"
-          href="https://t.me/+NJaMbLxLqPJhOTA0"
+          href="https://t.me/addlist/1sE9l226z2JjOWI0"
         >
           Unisciti
         </a>
