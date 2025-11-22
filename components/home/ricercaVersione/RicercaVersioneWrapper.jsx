@@ -1,4 +1,4 @@
-import { getAutori, getVersioni } from "@/lib/versioni";
+import { getVersioni } from "@/lib/versioni";
 
 import { Suspense } from "react";
 import Loading from "@/app/loading";
