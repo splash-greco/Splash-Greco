@@ -5,7 +5,7 @@ import { useState } from "react";
 import { FaMagnifyingGlass } from "react-icons/fa6";
 import { MdLibraryBooks } from "react-icons/md";
 
-export default function VersioniResults({ autori, versioni }) {
+export default function VersioniResults({ versioni }) {
   const [results, setResults] = useState(versioni);
 
   function handleRicerca(event) {

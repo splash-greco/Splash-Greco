@@ -29,14 +29,11 @@ export default async function RootLayout({ children }) {
 
         <meta name="monetag" content="6810ab889823f144d9a5e0df2c6e3712" />
         <Script
-          id="monetag-interstitial"
+          id="monetag-vignette"
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
-                (function(s) {
-                  s.dataset.zone = "10180746";
-                  s.src = "https://groleegni.net/vignette.min.js";
-                })([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));
+                (function(s){s.dataset.zone='10308357',s.src='https://gizokraijaw.net/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));
               `,
           }}
         />
