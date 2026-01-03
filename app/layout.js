@@ -21,6 +21,7 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="it">
       <head>
+        <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#5d69be" />
         <meta
           name="google-site-verification"
