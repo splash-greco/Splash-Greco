@@ -151,9 +151,16 @@ export default function RichiediVersioneForm() {
       >
         {!pending ? "Richiedi" : <Loading />}
       </button>
-      <p className="text-yellow text-center text-sm">
-        Le richieste di traduzione non sono al momento disponibili per assenza
-        di traduttori attivi.
+      <p className="text-center text-sm text-yellow">
+        Al momento non ci sono traduttori attivi. Prova a richiedere la
+        traduzione su{" "}
+        <a
+          className="font-semibold text-telegramBorder underline"
+          href="https://t.me/addlist/1sE9l226z2JjOWI0"
+        >
+          Telegram
+        </a>
+        !
       </p>
       {/* <p className="text-center text-sm text-white">
         <span>Riceverai la risposta in tempo reale su</span>{" "}
