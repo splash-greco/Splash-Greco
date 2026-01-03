@@ -36,7 +36,7 @@ export default function Privacy() {
             personalized ads and website analytics. We also use Monetag to show
             advertisements based on your interests. You can opt-out of
             interest-based advertising by Monetag by visiting their dedicated page
-            at <a href="https://monetag.com/opt-out/" target="_blank">https://monetag.com/opt-out/</a>.
+            at <a href="https://monetag.com/opt-out/" target="_blank" className="underline">https://monetag.com/opt-out/</a>.
           </p>
         </div>
         <div>
