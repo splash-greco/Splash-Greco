@@ -35,18 +35,18 @@ export default function BannerInstallaApp() {
   }
 
   return (
-    <div className="rounded border border-cardBorder bg-cardBackground p-2">
+    <div className="rounded border border-installaAppBorder bg-installaAppBackground p-2">
       <div className="mb-2">
         <p className="font-semibold text-white">
           Installa l'app di Splash Greco 📲
         </p>
         <p className="text-white">
-          Aggiungi Splash Greco alla schermata principale per accedere più
+          Aggiungi Splash Greco alla schermata home per accedere più
           velocemente!
         </p>
       </div>
       <button
-        className={`w-full rounded bg-purple p-2 font-semibold text-white`}
+        className={`w-full rounded bg-installaAppBackground p-2 font-semibold text-white`}
         onClick={handleInstallClick}
       >
         Installa app
