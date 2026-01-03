@@ -33,7 +33,10 @@ export default function Privacy() {
           <h2 className="font-bold">Third-Party Services</h2>
           <p>
             We use Google Analytics, which may collect data to provide
-            personalized ads and website analytics.
+            personalized ads and website analytics. We also use Monetag to show
+            advertisements based on your interests. You can opt-out of
+            interest-based advertising by Monetag by visiting their dedicated page
+            at <a href="https://monetag.com/opt-out/" target="_blank">https://monetag.com/opt-out/</a>.
           </p>
         </div>
         <div>
