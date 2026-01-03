@@ -30,7 +30,7 @@ export default function BannerInstallaApp() {
   };
 
   // Non mostrare il banner se già installata o se non è installabile
-  if (isStandalone) {
+  if (isStandalone || !deferredPrompt) {
     return null;
   }
 
