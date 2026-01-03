@@ -30,23 +30,26 @@ export default function BannerInstallaApp() {
   };
 
   // Non mostrare il banner se già installata o se non è installabile
-  if (isStandalone || !deferredPrompt) {
+  if (isStandalone) {
     return null;
   }
 
   return (
-    <div className="rounded border border-installaAppBorder bg-installaAppBackground p-2">
+    <div className="rounded border border-cardBorder bg-cardBackground p-2">
       <div className="mb-2">
-        <p className="font-semibold text-white">
-          Installa l'app di Splash Greco 📲
-        </p>
+        <div className="flex justify-between gap-2">
+          <p className="font-semibold text-white">
+            Installa l'app di Splash Greco 📲
+          </p>
+          <div className="h-2 w-2 animate-pulse rounded-full bg-purple" />
+        </div>
         <p className="text-white">
           Aggiungi Splash Greco alla schermata home per accedere più
           velocemente!
         </p>
       </div>
       <button
-        className={`w-full rounded bg-installaAppBackground p-2 font-semibold text-white`}
+        className="w-full rounded bg-purple p-2 font-semibold text-white transition hover:bg-purple/80"
         onClick={handleInstallClick}
       >
         Installa app

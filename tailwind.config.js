@@ -28,8 +28,6 @@ module.exports = {
       reportBorder: "#FFB22C",
       telegramBackground: "#24A1DE85",
       telegramBorder: "#24A1DE",
-      installaAppBackground: "#FFC94385",
-      installaAppBorder: "#FFC943",
       transparent: "#00000000",
     },
   },
