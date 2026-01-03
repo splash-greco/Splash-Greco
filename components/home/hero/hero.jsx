@@ -16,15 +16,8 @@ export default function Hero() {
           collezione di testi originali e traduzioni moderne. Studia il greco
           antico come mai prima d'ora.
         </p>
-        <div className="flex items-center justify-center gap-x-2 text-white sm:mx-0 sm:justify-start">
+        <div className="flex items-center justify-center gap-x-2 text-white sm:mx-0 sm:flex-row sm:justify-start">
           <InstallaAppButton />
-          <Link
-            className="flex items-center gap-2 rounded-md border-telegramBorder bg-telegramBackground/80 p-2 font-semibold transition-colors hover:bg-telegramBackground"
-            href="https://t.me/addlist/1sE9l226z2JjOWI0"
-          >
-            Entra su Telegram
-            <FaTelegram className="size-4" />
-          </Link>
         </div>
       </div>
       <Image
