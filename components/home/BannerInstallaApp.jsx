@@ -42,7 +42,7 @@ export default function BannerInstallaApp() {
         </p>
         <p className="text-white">
           Aggiungi Splash Greco alla schermata principale per accedere più
-          velocemente
+          velocemente!
         </p>
       </div>
       <button
