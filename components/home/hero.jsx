@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { FaTelegram } from "react-icons/fa";
+import { FaChartBar } from "react-icons/fa6";
 
 export default function Hero() {
   return (
@@ -17,11 +18,18 @@ export default function Hero() {
         </p>
         <div className="flex items-center justify-center gap-x-3 text-white sm:mx-0 sm:justify-start">
           <Link
-            className="flex gap-2 items-center rounded-md border-telegramBorder bg-telegramBackground/80 p-2 font-semibold transition-colors hover:bg-telegramBackground"
+            className="flex items-center gap-2 rounded-md border-telegramBorder bg-telegramBackground/80 p-2 font-semibold transition-colors hover:bg-telegramBackground"
             href="https://t.me/addlist/1sE9l226z2JjOWI0"
           >
-            Entra su Telegram
+            Telegram
             <FaTelegram className="size-4" />
+          </Link>
+          <Link
+            className="flex items-center gap-2 rounded-md border-cardBorder bg-cardBackground p-2 font-semibold transition-colors hover:bg-cardBackground/80"
+            href="https://splash-greco.userjot.com/board/"
+          >
+            Feedback
+            <FaChartBar className="size-4" />
           </Link>
         </div>
       </div>
