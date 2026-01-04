@@ -19,6 +19,10 @@ export default function BannerFeedback() {
         👍 Puoi anche votare le richieste degli altri: quelle con più voti
         avranno priorità più alta e verranno completate prima.
       </p>
+      <p className="mb-2 text-white">
+        Ogni proposta conta, inizia a contribuire al miglioramento di Splash
+        Greco!
+      </p>
       <a
         href="https://splash-greco.userjot.com/board/"
         target="_blank"
