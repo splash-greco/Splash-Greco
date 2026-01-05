@@ -14,7 +14,7 @@ const montserrat = Montserrat({
 export const metadata = {
   title: "Splash Greco",
   description:
-    "Splash Greco è il sito ideale per studenti di Greco Antico. Trova versioni tradotte di Greco, suddivise per autore e libro scolastico, facilmente consultabili.",
+    "Splash Greco è il sito ideale per trovare versioni tradotte di Greco Antico, suddivise per autore e facilmente consultabili.",
 };
 
 export default async function RootLayout({ children }) {

@@ -12,9 +12,8 @@ export default function Hero() {
           Benvenuto in Splash Greco
         </h1>
         <p className="sm:text-md text-center text-white sm:text-left">
-          Esplora le meraviglie della Grecia antica attraverso la nostra vasta
-          collezione di testi originali e traduzioni moderne. Studia il greco
-          antico come mai prima d'ora.
+          Splash Greco è il sito ideale per trovare versioni tradotte di Greco Antico,
+          suddivise per autore e facilmente consultabili
         </p>
         <div className="flex items-center justify-center gap-x-3 text-white sm:mx-0 sm:justify-start">
           <Link
