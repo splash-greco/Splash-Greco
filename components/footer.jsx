@@ -1,6 +1,6 @@
 export default function Footer() {
   return (
-    <footer className="rounded border border-cardBorder bg-cardBackground">
+    <footer className="rounded-lg border border-border bg-surface">
       <div className="flex flex-col space-y-3 p-2">
         <div>
           <p className="font-bold text-white">Prodotto da</p>

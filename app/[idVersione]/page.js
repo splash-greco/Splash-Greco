@@ -4,7 +4,7 @@ import VersioneInfo from "@/components/versione/VersioneInfo";
 import VersioneCard from "@/components/versione/VersioneCard";
 import BannerDonazione from "@/components/versione/BannerDonazione";
 import BannerTelegram from "@/components/versione/BannerTelegram";
-import Footer from "@/components/footer";
+import Footer from "@/components/Footer";
 
 export async function generateMetadata({ params }) {
   let decodedId;
