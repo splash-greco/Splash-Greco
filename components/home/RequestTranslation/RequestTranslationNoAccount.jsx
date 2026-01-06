@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
-export default function RichiediVersioneNoAccount() {
+export default function RequestTranslationNoAccount() {
   return (
     <div className="p-2">
       <Image
@@ -17,7 +17,7 @@ export default function RichiediVersioneNoAccount() {
         Accedi al tuo{" "}
         <Link
           href="/auth/login"
-          className="font-semibold text-purple underline brightness-125"
+          className="font-semibold text-primary underline brightness-125"
         >
           account
         </Link>{" "}

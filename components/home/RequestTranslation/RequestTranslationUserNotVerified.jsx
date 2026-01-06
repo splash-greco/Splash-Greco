@@ -3,7 +3,7 @@ import { showToast } from "@/lib/toastUtils";
 import Image from "next/image";
 import React from "react";
 
-export default function RichiediVersioneNoVerified() {
+export default function RequestTranslationUserNotVerified() {
   async function sendEmail() {
     try {
       await triggerVerificationEmail();
@@ -33,7 +33,7 @@ export default function RichiediVersioneNoVerified() {
       <p className="text-center text-white">
         <span
           onClick={sendEmail}
-          className="cursor-pointer font-semibold text-purple underline brightness-125"
+          className="cursor-pointer font-semibold text-primary underline brightness-125"
         >
           Clicca qui
         </span>{" "}

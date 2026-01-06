@@ -7,9 +7,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { string, z } from "zod";
 import { showToast } from "@/lib/toastUtils";
 import Loading from "@/app/loading";
-import RichiediVersioneNoAccount from "./RichiediVersioneNoAccount";
-import RichiediVersioneNoVerified from "./RichiediVersioneNoVerified";
 import { useAuth } from "@/store/AuthContext";
+import RequestTranslationNoAccount from "./RequestTranslationNoAccount";
+import RequestTranslationUserNotVerified from "./RequestTranslationUserNotVerified";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 const ACCEPTED_IMAGE_TYPES = [
@@ -39,7 +39,7 @@ const schema = z.object({
     ),
 });
 
-export default function RichiediVersioneForm() {
+export default function RequestTranslationForm() {
   const { user, loading } = useAuth();
 
   const [pending, setPending] = useState(false);
@@ -78,8 +78,8 @@ export default function RichiediVersioneForm() {
 
   if (loading) return <Loading padding={true} />;
 
-  if (!user) return <RichiediVersioneNoAccount />;
-  if (user && !user.emailVerified) return <RichiediVersioneNoVerified />;
+  if (!user) return <RequestTranslationNoAccount />;
+  if (user && !user.emailVerified) return <RequestTranslationUserNotVerified />;
 
   return (
     <form
@@ -94,10 +94,10 @@ export default function RichiediVersioneForm() {
           id="titolo"
           {...register("titolo")}
           placeholder="Titolo*"
-          className="rounded border border-cardBorder bg-cardBackground p-2 text-white outline-none"
+          className="rounded border border-border bg-surface p-2 text-white outline-none"
         />
         {errors.titolo?.message && (
-          <p className="text-sm text-red">{errors.titolo?.message}</p>
+          <p className="text-sm text-danger">{errors.titolo?.message}</p>
         )}
       </div>
       <div className="flex w-full flex-col justify-start space-y-1">
@@ -108,10 +108,10 @@ export default function RichiediVersioneForm() {
           id="autore"
           {...register("autore")}
           placeholder="Autore"
-          className="rounded border border-cardBorder bg-cardBackground p-2 text-white outline-none"
+          className="rounded border border-border bg-surface p-2 text-white outline-none"
         />
         {errors.autore?.message && (
-          <p className="text-sm text-red">{errors.autore?.message}</p>
+          <p className="text-sm text-danger">{errors.autore?.message}</p>
         )}
       </div>
       <div className="flex w-full flex-col justify-start space-y-1">
@@ -122,13 +122,13 @@ export default function RichiediVersioneForm() {
           id="libro"
           {...register("libro")}
           placeholder="Libro di testo*"
-          className="rounded border border-cardBorder bg-cardBackground p-2 text-white outline-none"
+          className="rounded border border-border bg-surface p-2 text-white outline-none"
         />
         {errors.libro?.message && (
-          <p className="text-sm text-red">{errors.libro?.message}</p>
+          <p className="text-sm text-danger">{errors.libro?.message}</p>
         )}
       </div>
-      <div className="flex w-full flex-col justify-start space-y-1">
+      {/* <div className="flex w-full flex-col justify-start space-y-1">
         <label htmlFor="fotoTestoGreco" className="text-white">
           Foto del testo in greco*
         </label>
@@ -137,41 +137,30 @@ export default function RichiediVersioneForm() {
           type="file"
           accept="image/png, image/jpeg, image/jpg, image/webp"
           {...register("fotoTestoGreco")}
-          className="rounded border border-cardBorder bg-cardBackground p-2 text-white outline-none"
+          className="rounded border border-border bg-surface p-2 text-white outline-none"
         />
         {errors.fotoTestoGreco?.message && (
-          <p className="text-sm text-red">{errors.fotoTestoGreco?.message}</p>
+          <p className="text-sm text-danger">{errors.fotoTestoGreco?.message}</p>
         )}
-      </div>
+      </div> */}
       <button
         aria-disabled={pending}
-        className={`w-full rounded p-2 font-semibold text-white opacity-50`}
-        style={{ backgroundColor: !pending ? "#5d69be" : "#5d69be80" }}
+        className={`w-full cursor-pointer rounded bg-primary p-2 font-semibold text-white disabled:opacity-60`}
         disabled={true}
       >
         {!pending ? "Richiedi" : <Loading />}
       </button>
-      <p className="text-center text-sm text-yellow">
+      <p className="text-center text-sm text-warning">
         Al momento non ci sono traduttori attivi. Prova a richiedere la
         traduzione su{" "}
         <a
-          className="font-semibold text-telegramBorder underline"
+          className="font-semibold text-telegram underline"
           href="https://t.me/addlist/1sE9l226z2JjOWI0"
         >
           Telegram
         </a>
         !
       </p>
-      {/* <p className="text-center text-sm text-white">
-        <span>Riceverai la risposta in tempo reale su</span>{" "}
-        <a
-          className="font-semibold text-telegramBorder underline"
-          href="https://t.me/+NJaMbLxLqPJhOTA0"
-        >
-          Telegram
-        </a>
-        <span>, appena possibile sarà aggiunta al sito.</span>
-      </p> */}
     </form>
   );
 }
