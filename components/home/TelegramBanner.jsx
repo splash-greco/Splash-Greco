@@ -1,9 +1,9 @@
 import React from "react";
 import { FaTelegram } from "react-icons/fa";
 
-export default function BannerTelegram() {
+export default function TelegramBanner() {
   return (
-    <div className="rounded border border-telegramBorder bg-telegramBackground p-2">
+    <div className="rounded-lg border border-telegram bg-telegramMuted p-2">
       <div className="mb-2">
         <p className="font-semibold text-white">
           Splash Greco è su Telegram! 🎉
@@ -26,7 +26,7 @@ export default function BannerTelegram() {
       <p className="mb-1 text-white">Ci vediamo su Telegram! 🚀</p>
       <a
         href="https://t.me/+NJaMbLxLqPJhOTA0"
-        className="flex cursor-pointer items-center justify-center space-x-2 rounded border border-telegramBorder bg-telegramBorder p-2 text-center"
+        className="flex cursor-pointer items-center justify-center space-x-2 rounded bg-telegram p-2 text-center hover:bg-telegram/80 transition-colors"
       >
         <p className="font-bold text-white">Unisciti ora al canale</p>
         <FaTelegram size={25} fill="#eeeeee" />

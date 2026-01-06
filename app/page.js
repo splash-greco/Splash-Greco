@@ -2,13 +2,13 @@ import RichiediVersioneWrapper from "@/components/home/richiediVersione/Richiedi
 import RicercaVersioneWrapper from "@/components/home/ricercaVersione/RicercaVersioneWrapper";
 import Hero from "@/components/home/Hero";
 import Footer from "@/components/Footer";
-import FeedbackBanner from "@/components/home/FeedbackBanner";
+import TelegramBanner from "@/components/home/TelegramBanner";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <FeedbackBanner />
+      <TelegramBanner />
       <RicercaVersioneWrapper />
       <RichiediVersioneWrapper />
       <Footer />
