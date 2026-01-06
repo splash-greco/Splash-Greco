@@ -2,7 +2,7 @@ import { Montserrat } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import Header from "@/components/header";
+import Header from "@/components/Header";
 import { AuthProvider } from "@/store/AuthContext";
 import Script from "next/script";
 
