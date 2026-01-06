@@ -1,8 +1,8 @@
-import { FaChartBar, FaCoffee } from "react-icons/fa";
+import { FaChartBar } from "react-icons/fa";
 
-export default function BannerFeedback() {
+export default function FeedbackBanner() {
   return (
-    <div className="rounded border border-cardBorder bg-cardBackground p-2">
+    <div className="rounded-lg border border-border bg-surface p-2">
       <div className="mb-2">
         <p className="font-semibold text-white">
           Hai un’idea? Hai trovato un bug? 🚀
@@ -27,7 +27,7 @@ export default function BannerFeedback() {
         href="https://splash-greco.userjot.com/board/"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex cursor-pointer items-center justify-center space-x-2 rounded bg-purple/100 p-2 text-center transition-colors hover:bg-purple/80"
+        className="flex cursor-pointer items-center justify-center space-x-2 rounded bg-primary p-2 text-center transition-colors hover:bg-primary/80"
       >
         <p className="font-bold text-white">Lascia un feedback</p>
         <FaChartBar size={22} fill="#eeeeee" />
