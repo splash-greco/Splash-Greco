@@ -41,8 +41,8 @@ export default function LoginForm() {
   }
 
   return (
-    <div className="rounded-lg border border-cardBorder bg-cardBackground">
-      <div className="border-b border-cardBorder p-2">
+    <div className="rounded-lg border border-border bg-surface">
+      <div className="border-b border-border p-2">
         <p className="text-center font-semibold text-white">
           Accedi al tuo account
         </p>
@@ -50,7 +50,7 @@ export default function LoginForm() {
       <div className="mx-auto flex flex-col space-y-2 p-2 pb-0 sm:max-w-[60%]">
         <button
           onClick={signInWithGoogle}
-          className="flex w-full items-center justify-center gap-1 rounded bg-white py-1 text-sm"
+          className="flex w-full items-center justify-center gap-1 rounded font-medium bg-white py-1 text-sm transition-colors hover:bg-white/80"
         >
           <Image
             priority
@@ -61,7 +61,7 @@ export default function LoginForm() {
           />
           Continua con Google
         </button>
-        <p className="text-center text-xs text-gray/100">oppure</p>
+        <p className="text-center text-xs text-secondary">oppure</p>
       </div>
       <form
         onSubmit={handleSubmit(clientAction)}
@@ -72,10 +72,10 @@ export default function LoginForm() {
           <input
             {...loginForm("email")}
             placeholder="example@email.com"
-            className="rounded border border-cardBorder bg-cardBackground p-2 text-white outline-none"
+            className="rounded border border-border bg-surface p-2 text-white outline-none"
           />
           {errors.email?.message && (
-            <p className="text-sm text-red">{errors.email?.message}</p>
+            <p className="text-sm text-danger">{errors.email?.message}</p>
           )}
         </div>
         <div className="flex w-full flex-col justify-start space-y-1">
@@ -84,16 +84,15 @@ export default function LoginForm() {
             type="password"
             {...loginForm("password")}
             placeholder="Password"
-            className="rounded border border-cardBorder bg-cardBackground p-2 text-white outline-none"
+            className="rounded border border-border bg-surface p-2 text-white outline-none"
           />
           {errors.password?.message && (
-            <p className="text-sm text-red">{errors.password?.message}</p>
+            <p className="text-sm text-danger">{errors.password?.message}</p>
           )}
         </div>
         <button
           aria-disabled={pending}
-          className={`w-full rounded p-2 font-semibold text-white transition-colors`}
-          style={{ backgroundColor: !pending ? "#5d69be" : "#5d69be80" }}
+          className={`w-full rounded bg-primary p-2 font-semibold text-white transition-colors hover:bg-primary/80 disabled:opacity-60`}
         >
           {!pending ? "Accedi" : <Loading />}
         </button>

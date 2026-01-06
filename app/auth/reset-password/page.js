@@ -1,6 +1,6 @@
 "use client";
 
-import ResetPasswordForm from "@/components/auth/ResetPasswordForm";
+import ResetPasswordForm from "@/components/Auth/ResetPasswordForm";
 import { useAuth } from "@/store/AuthContext";
 import Account from "@/app/account/page";
 import Loading from "@/app/loading";

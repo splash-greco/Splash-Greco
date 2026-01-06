@@ -13,7 +13,7 @@ export default function Account() {
   if (!user) return <Login />;
 
   return (
-    <div className="rounded border border-border bg-surface">
+    <div className="rounded-lg border border-border bg-surface">
       <div className="border-b border-border p-2">
         <p className="text-center font-semibold text-white">Il mio account</p>
       </div>

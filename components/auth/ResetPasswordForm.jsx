@@ -41,8 +41,8 @@ export default function ResetPasswordForm() {
   }
 
   return (
-    <div className="rounded border border-cardBorder bg-cardBackground">
-      <div className="border-b border-cardBorder p-2">
+    <div className="rounded border border-border bg-surface">
+      <div className="border-b border-border p-2">
         <p className="text-center font-semibold text-white">
           Reimposta la password
         </p>
@@ -56,16 +56,15 @@ export default function ResetPasswordForm() {
           <input
             {...resetPasswordForm("email")}
             placeholder="example@email.com"
-            className="rounded border border-cardBorder bg-cardBackground p-2 text-white outline-none"
+            className="rounded border border-border bg-surface p-2 text-white outline-none"
           />
           {errors.email?.message && (
-            <p className="text-sm text-red">{errors.email?.message}</p>
+            <p className="text-sm text-danger">{errors.email?.message}</p>
           )}
         </div>
         <button
           aria-disabled={pending}
-          style={{ backgroundColor: !pending ? "#5d69be" : "#5d69be80" }}
-          className={`w-full rounded p-2 font-semibold text-white transition-colors`}
+          className={`w-full rounded bg-primary p-2 font-semibold text-white transition-colors hover:bg-primary/80 disabled:opacity-60`}
         >
           {!pending ? "Reimposta la password" : <Loading />}
         </button>
