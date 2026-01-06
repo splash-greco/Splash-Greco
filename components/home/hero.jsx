@@ -12,19 +12,19 @@ export default function Hero() {
           Benvenuto in Splash Greco
         </h1>
         <p className="sm:text-md text-center text-white sm:text-left">
-          Splash Greco è il sito ideale per trovare versioni tradotte di Greco Antico,
-          suddivise per autore e facilmente consultabili
+          Splash Greco è il sito ideale per trovare versioni tradotte di Greco
+          Antico, suddivise per autore e facilmente consultabili
         </p>
         <div className="flex items-center justify-center gap-x-3 text-white sm:mx-0 sm:justify-start">
           <Link
-            className="flex items-center gap-2 rounded-md border-telegramBorder bg-telegramBackground/80 p-2 font-semibold transition-colors hover:bg-telegramBackground"
+            className="flex items-center gap-2 rounded-lg border border-telegram bg-telegramMuted p-2 font-semibold transition-colors hover:bg-telegram"
             href="https://t.me/addlist/1sE9l226z2JjOWI0"
           >
             Telegram
             <FaTelegram className="size-4" />
           </Link>
           <Link
-            className="flex items-center gap-2 rounded-md border-cardBorder bg-cardBackground p-2 font-semibold transition-colors hover:bg-cardBackground/80"
+            className="flex items-center gap-2 rounded-lg border border-border bg-surface p-2 font-semibold transition-colors hover:bg-border"
             href="https://splash-greco.userjot.com/board/"
           >
             Feedback

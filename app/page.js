@@ -1,6 +1,6 @@
 import RichiediVersioneWrapper from "@/components/home/richiediVersione/RichiediVersioneWrapper";
 import RicercaVersioneWrapper from "@/components/home/ricercaVersione/RicercaVersioneWrapper";
-import Hero from "@/components/home/hero";
+import Hero from "@/components/home/Hero";
 import Footer from "@/components/Footer";
 import BannerFeedback from "@/components/home/BannerFeedback";
 
