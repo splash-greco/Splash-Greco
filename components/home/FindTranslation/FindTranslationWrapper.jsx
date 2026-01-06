@@ -2,9 +2,9 @@ import { getVersioni } from "@/lib/versioni";
 
 import { Suspense } from "react";
 import Loading from "@/app/loading";
-import VersioniResults from "./VersioniResults";
+import TranslationResults from "./TranslationResults";
 
-async function GetVersioniResults() {
+async function GetTranslationResults() {
   const versioni = await getVersioni();
 
   versioni.sort((a, b) => {
@@ -17,19 +17,19 @@ async function GetVersioniResults() {
     return 0;
   });
 
-  return <VersioniResults versioni={versioni} />;
+  return <TranslationResults versioni={versioni} />;
 }
 
-export default async function RicercaVersioneWrapper() {
+export default async function FindTranslationWrapper() {
   return (
-    <div className="rounded border border-cardBorder bg-cardBackground">
-      <div className="border-b border-cardBorder p-2">
+    <div className="rounded-lg border border-border bg-surface">
+      <div className="border-b border-border p-2">
         <p className="text-center font-semibold text-white">
           Trova la tua versione
         </p>
       </div>
       <Suspense fallback={<Loading padding={true} />}>
-        <GetVersioniResults />
+        <GetTranslationResults />
       </Suspense>
     </div>
   );

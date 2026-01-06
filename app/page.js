@@ -1,15 +1,15 @@
 import RichiediVersioneWrapper from "@/components/home/richiediVersione/RichiediVersioneWrapper";
-import RicercaVersioneWrapper from "@/components/home/ricercaVersione/RicercaVersioneWrapper";
 import Hero from "@/components/home/Hero";
 import Footer from "@/components/Footer";
 import FeedbackBanner from "@/components/home/FeedbackBanner";
+import FindTranslationWrapper from "@/components/home/FindTranslation/FindTranslationWrapper";
 
 export default function Home() {
   return (
     <>
       <Hero />
       <FeedbackBanner />
-      <RicercaVersioneWrapper />
+      <FindTranslationWrapper />
       <RichiediVersioneWrapper />
       <Footer />
     </>

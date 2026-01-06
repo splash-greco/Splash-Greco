@@ -7,7 +7,7 @@ export default function Loading({ padding }) {
     >
       <svg
         aria-hidden="true"
-        className="h-7 w-7 animate-spin fill-purple text-cardBackground"
+        className="h-7 w-7 animate-spin fill-primary text-border"
         viewBox="0 0 100 101"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
