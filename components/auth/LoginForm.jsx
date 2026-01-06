@@ -41,7 +41,7 @@ export default function LoginForm() {
   }
 
   return (
-    <div className="rounded border border-cardBorder bg-cardBackground">
+    <div className="rounded-lg border border-cardBorder bg-cardBackground">
       <div className="border-b border-cardBorder p-2">
         <p className="text-center font-semibold text-white">
           Accedi al tuo account

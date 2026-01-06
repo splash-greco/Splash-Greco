@@ -36,8 +36,7 @@ export default function AccountSettings() {
         onClick={logoutHandler}
         aria-disabled={pending}
         type="button"
-        className={`rounded border border-cardBorder p-2 text-start text-white`}
-        style={{ backgroundColor: !pending ? "#5d699663" : "#5d69966380" }}
+        className={`rounded bg-primary p-2 text-start font-semibold text-white transition-colors hover:bg-primary/80 disabled:opacity-60 brightness-90`}
       >
         {!pending ? "Esci dall'account" : <Loading />}
       </button>
@@ -45,8 +44,7 @@ export default function AccountSettings() {
         onClick={deleteHandler}
         aria-disabled={pending}
         type="button"
-        className={`rounded border border-cardBorder p-2 text-start text-white`}
-        style={{ backgroundColor: !pending ? "#ff6969c2" : "#ff6969c280" }}
+        className={`rounded bg-danger p-2 text-start font-semibold text-white transition-colors hover:bg-danger/80 disabled:opacity-60 brightness-90`}
       >
         {!pending ? "Elimina account" : <Loading />}
       </button>
