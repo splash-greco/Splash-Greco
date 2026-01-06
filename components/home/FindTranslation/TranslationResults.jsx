@@ -31,7 +31,7 @@ export default function TranslationResults({ versioni }) {
           ></input>
         </div>
         <div className="flex items-center justify-center gap-2 p-2">
-          <p className="font-semibold text-white text-sm">{results.length}</p>
+          <p className="text-sm font-semibold text-white">{results.length}</p>
           <MdLibraryBooks className="fill-white" size={16} />
         </div>
       </div>
@@ -40,13 +40,12 @@ export default function TranslationResults({ versioni }) {
           results.slice(0, 50).map((element) => {
             return (
               <Link
-                className="p-2 hover:bg-border transition-colors"
+                className="p-2 transition-colors hover:bg-border"
                 key={element.id}
                 href={`/${btoa(element.id)}`}
               >
                 <p className="text-sm text-secondary">
                   {element.autore ? element.autore : "Autore sconosciuto"}
-                  {element.libro && ", " + element.libro}
                 </p>
                 <p className="text-white">{element.titolo}</p>
               </Link>
