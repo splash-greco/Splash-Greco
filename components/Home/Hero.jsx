@@ -1,0 +1,45 @@
+import Image from "next/image";
+import Link from "next/link";
+
+import { FaTelegram } from "react-icons/fa";
+import { FaChartBar } from "react-icons/fa6";
+
+export default function Hero() {
+  return (
+    <div className="flex items-center justify-between">
+      <div className="flex flex-col justify-center space-y-3 sm:w-3/4">
+        <h1 className="text-center text-2xl font-bold text-white sm:text-left sm:text-4xl">
+          Benvenuto in Splash Greco
+        </h1>
+        <p className="sm:text-md text-center text-white sm:text-left">
+          Splash Greco è il sito ideale per trovare versioni tradotte di Greco
+          Antico, suddivise per autore e facilmente consultabili
+        </p>
+        <div className="flex items-center justify-center gap-x-3 text-white sm:mx-0 sm:justify-start">
+          <Link
+            className="flex items-center gap-2 rounded-lg border border-telegram bg-telegramMuted p-2 font-semibold transition-colors hover:bg-telegram"
+            href="https://t.me/addlist/1sE9l226z2JjOWI0"
+          >
+            Telegram
+            <FaTelegram className="size-4" />
+          </Link>
+          <Link
+            className="flex items-center gap-2 rounded-lg border border-border bg-surface p-2 font-semibold transition-colors hover:bg-border"
+            href="https://splash-greco.userjot.com/board/"
+          >
+            Feedback
+            <FaChartBar className="size-4" />
+          </Link>
+        </div>
+      </div>
+      <Image
+        priority
+        width={200}
+        height={265}
+        className="hidden opacity-70 sm:block"
+        src="/logoSplashGreco.png"
+        alt="Logo Splash Greco"
+      ></Image>
+    </div>
+  );
+}
