@@ -6,9 +6,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { string, z } from "zod";
 import { useState } from "react";
 import { showToast } from "@/lib/toastUtils";
-import { login, signInWithGoogle } from "@/lib/auth";
+import { login } from "@/lib/auth";
 import Loading from "@/app/loading";
-import Image from "next/image";
+import GoogleSignInButton from "@/components/Auth/Providers/GoogleSignInButton";
 
 const schema = z.object({
   email: string().email("Inserire una email valida"),
@@ -48,19 +48,7 @@ export default function LoginForm() {
         </p>
       </div>
       <div className="mx-auto flex flex-col space-y-2 p-2 pb-0 sm:max-w-[60%]">
-        <button
-          onClick={signInWithGoogle}
-          className="flex w-full items-center justify-center gap-1 rounded font-medium bg-white py-1 text-sm transition-colors hover:bg-white/80"
-        >
-          <Image
-            priority
-            width={30}
-            height={30}
-            src="/googleLogo.png"
-            alt="Logo Google"
-          />
-          Continua con Google
-        </button>
+        <GoogleSignInButton />
         <p className="text-center text-xs text-secondary">oppure</p>
       </div>
       <form

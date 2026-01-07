@@ -22,9 +22,14 @@ export default async function RootLayout({ children }) {
     <html lang="it">
       <head>
         <meta name="theme-color" content="#5d69be" />
+
         <meta
           name="google-site-verification"
           content="QiGcqdTSfcoJXKqNPq4Btw669K4d6dQb_d4jC3HLDRM"
+        />
+        <Script
+          src="https://accounts.google.com/gsi/client"
+          strategy="afterInteractive"
         />
 
         <meta name="monetag" content="6810ab889823f144d9a5e0df2c6e3712" />
@@ -40,7 +45,7 @@ export default async function RootLayout({ children }) {
       </head>
       <AuthProvider>
         <body
-          className={`${montserrat.className} mx-auto flex flex-col space-y-6 p-4 selection:bg-purple sm:max-w-[768px]`}
+          className={`${montserrat.className} selection:bg-purple mx-auto flex flex-col space-y-6 p-4 sm:max-w-[768px]`}
         >
           <Header />
           {children}
