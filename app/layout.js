@@ -40,7 +40,7 @@ export default async function RootLayout({ children }) {
       </head>
       <AuthProvider>
         <body
-          className={`${montserrat.className} mx-auto flex flex-col space-y-6 p-3 selection:bg-purple sm:max-w-[768px]`}
+          className={`${montserrat.className} mx-auto flex flex-col space-y-6 p-4 selection:bg-purple sm:max-w-[768px]`}
         >
           <Header />
           {children}
