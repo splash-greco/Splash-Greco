@@ -32,7 +32,6 @@ export default function TranslationResults({ versioni }) {
         </div>
         <div className="flex items-center justify-center gap-2 p-2">
           <p className="text-sm font-semibold text-white">{results.length}</p>
-          <MdLibraryBooks className="fill-white" size={16} />
         </div>
       </div>
       <div className="flex max-h-52 flex-col divide-y-[1px] divide-border overflow-y-scroll">
