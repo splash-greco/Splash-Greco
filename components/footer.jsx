@@ -1,7 +1,7 @@
 export default function Footer() {
   return (
-    <footer className="rounded border border-cardBorder bg-cardBackground">
-      <div className="flex flex-col space-y-3 p-2">
+    <footer>
+      <div className="bg-cardBackground border-cardBorder flex flex-col space-y-3 rounded border  p-2">
         <div>
           <p className="font-bold text-white">Prodotto da</p>
           <p className="text-white">Splash Greco</p>
@@ -12,6 +12,17 @@ export default function Footer() {
             splashgrecoita@gmail.com
           </a>
         </div>
+      </div>
+      <div className="mt-4 flex justify-around gap-4">
+        <a
+          className="text-sm text-white"
+          href="https://splash-greco.it/privacy"
+        >
+          Privacy
+        </a>
+        <a className="text-sm text-white" href="">
+          Terms of Service
+        </a>
       </div>
     </footer>
   );
