@@ -1,13 +1,12 @@
-import { getVersioni } from "@/lib/versioni";
-
 import { Suspense } from "react";
 import Loading from "@/app/loading";
 import TranslationResults from "./TranslationResults";
+import { getTranslations } from "@/api/translations";
 
 async function GetTranslationResults() {
-  const versioni = await getVersioni();
+  const translations = await getTranslations();
 
-  versioni.sort((a, b) => {
+  translations.sort((a, b) => {
     if (a.titolo > b.titolo) {
       return 1;
     }
@@ -17,7 +16,7 @@ async function GetTranslationResults() {
     return 0;
   });
 
-  return <TranslationResults versioni={versioni} />;
+  return <TranslationResults translations={translations} />;
 }
 
 export default async function FindTranslationWrapper() {

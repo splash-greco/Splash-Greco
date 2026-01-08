@@ -1,4 +1,3 @@
-import { getVersione } from "@/lib/versioni";
 import { notFound } from "next/navigation";
 import VersioneCard from "@/components/Translation/TranslationCard";
 import BannerDonazione from "@/components/Translation/SupportBanner";
@@ -7,6 +6,7 @@ import Footer from "@/components/Footer";
 import InfoTranslation from "@/components/Translation/InfoTranslation";
 import TranslationCard from "@/components/Translation/TranslationCard";
 import SupportBanner from "@/components/Translation/SupportBanner";
+import { getTranslation } from "@/api/translations";
 
 export async function generateMetadata({ params }) {
   let decodedId;
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }) {
     notFound();
   }
 
-  const versione = await getVersione(decodedId);
+  const versione = await getTranslation(decodedId);
   if (!versione) notFound();
 
   return {
@@ -34,7 +34,7 @@ export default async function Versione({ params }) {
     notFound();
   }
 
-  const versione = await getVersione(decodedId);
+  const versione = await getTranslation(decodedId);
   if (!versione) notFound();
 
   return (

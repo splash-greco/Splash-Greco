@@ -3,13 +3,12 @@
 import Link from "next/link";
 import { useState } from "react";
 import { FaMagnifyingGlass } from "react-icons/fa6";
-import { MdLibraryBooks } from "react-icons/md";
 
-export default function TranslationResults({ versioni }) {
-  const [results, setResults] = useState(versioni);
+export default function TranslationResults({ translations }) {
+  const [results, setResults] = useState(translations);
 
   function handleSearch(event) {
-    let resultsFiltered = versioni;
+    let resultsFiltered = translations;
     resultsFiltered = resultsFiltered.filter((element) =>
       element.titolo
         .toLowerCase()

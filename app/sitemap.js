@@ -1,9 +1,9 @@
-import { getVersioni } from "@/lib/versioni";
+import { getTranslations } from "@/api/translations";
 
 export default async function sitemap() {
-  const versioni = await getVersioni();
+  const translations = await getTranslations();
 
-  const versioniPerSitemap = versioni.map((element) => ({
+  const sitemapTranslations = translations.map((element) => ({
     url: `https://www.splash-greco.it/${btoa(element.id)}`,
     lastModified: new Date(),
     changeFrequency: "monthly",
@@ -17,6 +17,6 @@ export default async function sitemap() {
       changeFrequency: "monthly",
       priority: 1,
     },
-    ...versioniPerSitemap,
+    ...sitemapTranslations,
   ];
 }
