@@ -41,7 +41,7 @@ export default function GoogleSignInButton() {
   }, []);
 
   return (
-    <div className="overflow-hidden rounded">
+    <div className="mx-auto overflow-hidden rounded">
       <div
         id="g_id_onload"
         data-client_id={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID}
@@ -49,7 +49,7 @@ export default function GoogleSignInButton() {
         data-auto_select="true"
         data-itp_support="true"
       />
-      <div ref={buttonRef} className="w-full"/>
+      <div ref={buttonRef} />
     </div>
   );
 }
