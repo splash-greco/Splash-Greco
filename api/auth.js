@@ -6,7 +6,7 @@ import {
   signInWithEmailAndPassword,
   signOut,
 } from "firebase/auth";
-import { auth } from "./firebaseConfig";
+import { auth } from "../lib/firebaseConfig";
 
 export async function login(email, password) {
   try {

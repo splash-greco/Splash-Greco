@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { string, z } from "zod";
 import { useState } from "react";
 import { showToast } from "@/lib/toastUtils";
-import { resetPassword } from "@/lib/auth";
+import { resetPassword } from "@/api/auth";
 import Loading from "@/app/loading";
 
 const schema = z.object({

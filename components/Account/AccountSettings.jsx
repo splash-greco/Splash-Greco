@@ -1,7 +1,7 @@
 "use client";
 
 import Loading from "@/app/loading";
-import { deleteAccount, logout } from "@/lib/auth";
+import { deleteAccount, logout } from "@/api/auth";
 import { showToast } from "@/lib/toastUtils";
 import { useState } from "react";
 

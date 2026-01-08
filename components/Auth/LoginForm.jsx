@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { string, z } from "zod";
 import { useState } from "react";
 import { showToast } from "@/lib/toastUtils";
-import { login } from "@/lib/auth";
+import { login } from "@/api/auth";
 import Loading from "@/app/loading";
 import GoogleSignInButton from "@/components/Auth/Providers/GoogleSignInButton";
 
