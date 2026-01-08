@@ -41,7 +41,7 @@ export default function GoogleSignInButton() {
   }, []);
 
   return (
-    <div className="mx-auto w-full overflow-hidden rounded">
+    <div className="mx-auto overflow-hidden rounded">
       <div
         id="g_id_onload"
         data-client_id={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID}
