@@ -49,7 +49,7 @@ export default function GoogleSignInButton() {
         data-auto_select="true"
         data-itp_support="true"
       />
-      <div ref={buttonRef} />
+      <div ref={buttonRef} className="w-full"/>
     </div>
   );
 }
