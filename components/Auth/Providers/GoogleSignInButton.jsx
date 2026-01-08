@@ -38,8 +38,6 @@ export default function GoogleSignInButton() {
         logo_alignment: "left",
       });
     }
-
-    window.google.accounts.id.prompt();
   }, []);
 
   return (
