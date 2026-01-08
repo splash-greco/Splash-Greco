@@ -33,6 +33,7 @@ export async function deleteAccount() {
   try {
     await deleteUser(auth.currentUser);
   } catch (error) {
+    await logout(); // Sometimes firebase requires a recent login to delete the account
     throw new Error(handleFirebaseError(error));
   }
 }
