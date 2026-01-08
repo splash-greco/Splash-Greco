@@ -37,7 +37,7 @@ export default function Hero() {
         width={200}
         height={265}
         className="hidden opacity-70 sm:block"
-        src="/logoSplashGreco.png"
+        src="/logo.png"
         alt="Logo Splash Greco"
       ></Image>
     </div>
