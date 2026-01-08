@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { GoogleAuthProvider, signInWithCredential } from "firebase/auth";
 import { auth } from "@/lib/firebaseConfig";
-import { showToast } from "@/lib/toastUtils";
+import { showToast } from "@/utils/toast";
 
 export default function GoogleSignInButton() {
   const buttonRef = useRef(null);
@@ -41,7 +41,7 @@ export default function GoogleSignInButton() {
   }, []);
 
   return (
-    <div className="mx-auto overflow-hidden rounded">
+    <div className="mx-auto w-full overflow-hidden rounded">
       <div
         id="g_id_onload"
         data-client_id={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID}
@@ -49,7 +49,7 @@ export default function GoogleSignInButton() {
         data-auto_select="true"
         data-itp_support="true"
       />
-      <div ref={buttonRef} />
+      <div ref={buttonRef} className="w-full"/>
     </div>
   );
 }

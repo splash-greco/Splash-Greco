@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { string, z } from "zod";
 import { useState } from "react";
-import { showToast } from "@/lib/toastUtils";
+import { showToast } from "@/utils/toast";
 import { login } from "@/api/auth";
 import Loading from "@/app/loading";
 import GoogleSignInButton from "@/components/Auth/Providers/GoogleSignInButton";

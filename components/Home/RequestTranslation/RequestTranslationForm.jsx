@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { string, z } from "zod";
-import { showToast } from "@/lib/toastUtils";
+import { showToast } from "@/utils/toast";
 import Loading from "@/app/loading";
 import { useAuth } from "@/store/AuthContext";
 import RequestTranslationNoAccount from "./RequestTranslationNoAccount";

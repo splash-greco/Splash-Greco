@@ -1,5 +1,5 @@
 import { triggerVerificationEmail } from "@/api/auth";
-import { showToast } from "@/lib/toastUtils";
+import { showToast } from "@/utils/toast";
 import Image from "next/image";
 import React from "react";
 

@@ -2,7 +2,7 @@
 
 import Loading from "@/app/loading";
 import { deleteAccount, logout } from "@/api/auth";
-import { showToast } from "@/lib/toastUtils";
+import { showToast } from "@/utils/toast";
 import { useState } from "react";
 
 export default function AccountSettings() {
