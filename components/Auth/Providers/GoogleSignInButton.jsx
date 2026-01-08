@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { GoogleAuthProvider, signInWithCredential } from "firebase/auth";
-import { auth } from "@/lib/firebaseConfig";
+import { auth } from "@/lib/firebase";
 import { showToast } from "@/utils/toast";
 
 export default function GoogleSignInButton() {
