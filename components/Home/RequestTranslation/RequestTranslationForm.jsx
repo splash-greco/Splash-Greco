@@ -27,6 +27,9 @@ export default function RequestTranslationForm() {
   const { errors } = formState;
 
   async function clientAction(formData) {
+    // Richieste temporaneamente disabilitate
+    return 
+
     setPending(true);
     try {
       await createRequest({
@@ -101,6 +104,7 @@ export default function RequestTranslationForm() {
       <button
         aria-disabled={pending}
         className="w-full cursor-pointer rounded bg-primary p-2 font-semibold text-white transition-colors hover:bg-primary/80 disabled:opacity-60"
+        disabled={true}
       >
         {!pending ? "Richiedi" : <Loading />}
       </button>
