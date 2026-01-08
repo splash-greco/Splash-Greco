@@ -1,3 +1,5 @@
+"use server";
+
 import { getDatabase } from "@/lib/mongodb";
 
 export async function getTranslations() {
@@ -18,7 +20,9 @@ export async function getTranslations() {
 export async function getTranslation(idVersione) {
   const db = await getDatabase();
 
-  const translation = await db.collection("versioni").findOne({ _id: idVersione });
+  const translation = await db
+    .collection("versioni")
+    .findOne({ _id: idVersione });
 
   return translation;
 }

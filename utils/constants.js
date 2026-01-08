@@ -1,11 +1,4 @@
-"use server";
-
-import { z } from "zod";
-import { format } from "@formkit/tempo";
-import { push, ref, set } from "firebase/database";
-import { database } from "./firebaseConfig";
-
-const blacklist = [
+export const BLACKLIST = [
   "pornografia",
   "sessismo",
   "abuso",
@@ -495,68 +488,3 @@ const blacklist = [
   "zoccola",
   "zoccole",
 ];
-function contieneParoleNonValide(richiesta) {
-  const testoCompleto = `${richiesta.titolo} ${richiesta.autore} ${richiesta.libro}`;
-
-  for (let parola of blacklist) {
-    if (testoCompleto.toLowerCase().includes(parola.toLowerCase())) {
-      return true;
-    }
-  }
-  return false;
-}
-
-export async function createRichiesta(formData) {
-  try {
-    const schema = z.object({
-      titolo: z.string().min(1),
-      autore: z.string(),
-      libro: z.string().min(1),
-      email: z.string().email(),
-    });
-
-    if (contieneParoleNonValide(formData))
-      throw new Error("La richiesta contiene parole vietate.");
-
-    const parsedForm = schema.parse(formData);
-    const richiestaForDB = {
-      ...parsedForm,
-      data: format(new Date()),
-    };
-
-    const richiesteRef = ref(database, "richieste");
-
-    const newRichiestaRef = push(richiesteRef);
-    await set(newRichiestaRef, richiestaForDB);
-  } catch (e) {
-    throw new Error(e.message || "Qualcosa non ha funzionato.");
-  }
-}
-
-export async function sendTelegramMessage(message) {
-  const TELEGRAM_TOKEN = process.env.NEXT_PUBLIC_TELEGRAM_TOKEN;
-  const TELEGRAM_ID = process.env.NEXT_PUBLIC_TELEGRAM_ID; // L'ID del canale o del gruppo dove il bot deve inviare il messaggio
-
-  try {
-    const response = await fetch(
-      `https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: TELEGRAM_ID,
-          text: message,
-        }),
-      },
-    );
-
-    if (response.ok) {
-      return { status: "success" };
-    } else {
-      throw new Error("Telegram API error");
-    }
-  } catch (error) {
-    console.error("Error sending message to Telegram:", error);
-    return { status: "error", error: error.message };
-  }
-}

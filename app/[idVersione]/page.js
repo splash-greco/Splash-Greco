@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import VersioneCard from "@/components/Translation/TranslationCard";
-import BannerDonazione from "@/components/Translation/SupportBanner";
 import BannerTelegram from "@/components/Translation/TelegramBanner";
 import Footer from "@/components/Footer";
 import InfoTranslation from "@/components/Translation/InfoTranslation";
