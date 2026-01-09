@@ -27,7 +27,7 @@ export default function SupportBanner() {
         href="https://ko-fi.com/splashgreco"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex cursor-pointer items-center justify-center space-x-2 rounded bg-success p-2 text-center transition-colors hover:bg-success/80"
+        className="flex cursor-pointer items-center justify-center gap-2 rounded bg-success p-2 text-center transition-colors hover:bg-success/80"
       >
         <p className="font-bold text-white">Offrimi un caffè su Ko-fi</p>
         <FaCoffee size={22} fill="#eeeeee" />

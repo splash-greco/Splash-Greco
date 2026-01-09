@@ -57,9 +57,9 @@ export default function RequestTranslationForm() {
   return (
     <form
       onSubmit={handleSubmit(clientAction)}
-      className="mx-auto flex min-h-32 flex-col items-center gap-y-3 px-2 py-4 sm:max-w-[60%]"
+      className="mx-auto flex min-h-32 flex-col items-center gap-4 px-2 py-4 sm:max-w-[60%]"
     >
-      <div className="flex w-full flex-col justify-start space-y-1">
+      <div className="flex w-full flex-col justify-start gap-1">
         <label htmlFor="titolo" className="text-white">
           Titolo
         </label>
@@ -73,7 +73,7 @@ export default function RequestTranslationForm() {
           <p className="text-sm text-danger">{errors.titolo?.message}</p>
         )}
       </div>
-      <div className="flex w-full flex-col justify-start space-y-1">
+      <div className="flex w-full flex-col justify-start gap-1">
         <label htmlFor="autore" className="text-white">
           Autore
         </label>
@@ -87,7 +87,7 @@ export default function RequestTranslationForm() {
           <p className="text-sm text-danger">{errors.autore?.message}</p>
         )}
       </div>
-      <div className="flex w-full flex-col justify-start space-y-1">
+      <div className="flex w-full flex-col justify-start gap-1">
         <label htmlFor="libro" className="text-white">
           Libro di testo
         </label>

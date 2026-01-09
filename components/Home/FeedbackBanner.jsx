@@ -27,7 +27,7 @@ export default function FeedbackBanner() {
         href="https://splash-greco.userjot.com/board/"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex cursor-pointer items-center justify-center space-x-2 rounded bg-primary p-2 text-center transition-colors hover:bg-primary/80"
+        className="flex cursor-pointer items-center justify-center gap-2 rounded bg-primary p-2 text-center transition-colors hover:bg-primary/80"
       >
         <p className="font-bold text-white">Lascia un feedback</p>
         <FaChartBar size={22} fill="#eeeeee" />

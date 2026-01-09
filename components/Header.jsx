@@ -8,7 +8,7 @@ export default function Header() {
         <Link href="/" className="cursor-pointer text-lg font-bold text-white">
           Splash Greco
         </Link>
-        <div className="flex items-center gap-x-2">
+        <div className="flex items-center gap-2">
           <Link href={"/auth/login"}>
             <FaUserCircle size={22} className="cursor-pointer fill-white" />
           </Link>

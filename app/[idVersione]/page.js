@@ -37,7 +37,7 @@ export default async function Versione({ params }) {
   if (!versione) notFound();
 
   return (
-    <div className="flex flex-col space-y-4">
+    <div className="flex flex-col gap-4">
       <InfoTranslation titolo={versione.titolo} autore={versione.autore} />
       <VersioneCard
         label="Versione Greca"

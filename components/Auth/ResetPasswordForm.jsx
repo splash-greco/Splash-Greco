@@ -49,9 +49,9 @@ export default function ResetPasswordForm() {
       </div>
       <form
         onSubmit={handleSubmit(clientAction)}
-        className="mx-auto my-2 flex min-h-32 flex-col items-center space-y-3 p-2 sm:max-w-[60%]"
+        className="mx-auto my-2 flex min-h-32 flex-col items-center gap-2 p-2 sm:max-w-[60%]"
       >
-        <div className="flex w-full flex-col justify-start space-y-1">
+        <div className="flex w-full flex-col justify-start gap-1">
           <p className="text-white">Email</p>
           <input
             {...resetPasswordForm("email")}

@@ -57,15 +57,15 @@ export default function RegisterForm() {
       <div className="border-b border-border p-2">
         <p className="text-center font-semibold text-white">Crea un account</p>
       </div>
-      <div className="mx-auto flex flex-col space-y-2 p-2 pb-0 sm:max-w-[60%]">
+      <div className="mx-auto flex flex-col gap-2 p-2 pb-0 sm:max-w-[60%]">
         <GoogleSignInButton />
         <p className="text-center text-xs text-secondary">oppure</p>
       </div>
       <form
         onSubmit={handleSubmit(clientAction)}
-        className="mx-auto flex flex-col items-center space-y-3 p-2 sm:max-w-[60%]"
+        className="mx-auto flex flex-col items-center gap-2 p-2 sm:max-w-[60%]"
       >
-        <div className="flex w-full flex-col justify-start space-y-1">
+        <div className="flex w-full flex-col justify-start gap-1">
           <p className="text-white">Email</p>
           <input
             {...registerForm("email")}
@@ -76,7 +76,7 @@ export default function RegisterForm() {
             <p className="text-sm text-danger">{errors.email?.message}</p>
           )}
         </div>
-        <div className="flex w-full flex-col justify-start space-y-1">
+        <div className="flex w-full flex-col justify-start gap-1">
           <p className="text-white">Password</p>
           <input
             type="password"
@@ -88,7 +88,7 @@ export default function RegisterForm() {
             <p className="text-sm text-danger">{errors.password?.message}</p>
           )}
         </div>
-        <div className="flex w-full flex-col justify-start space-y-1">
+        <div className="flex w-full flex-col justify-start gap-1">
           <p className="text-white">Ripeti la password</p>
           <input
             {...registerForm("repeatPassword")}

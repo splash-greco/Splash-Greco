@@ -7,7 +7,7 @@ import { FaChartBar } from "react-icons/fa6";
 export default function Hero() {
   return (
     <div className="flex items-center justify-between">
-      <div className="flex flex-col justify-center space-y-3 sm:w-3/4">
+      <div className="flex flex-col gap-4 sm:w-3/4">
         <h1 className="text-center text-2xl font-bold text-white sm:text-left sm:text-4xl">
           Benvenuto in Splash Greco
         </h1>
@@ -15,7 +15,7 @@ export default function Hero() {
           Splash Greco è il sito ideale per trovare versioni tradotte di Greco
           Antico, suddivise per autore e facilmente consultabili
         </p>
-        <div className="flex items-center justify-center gap-x-3 text-white sm:mx-0 sm:justify-start">
+        <div className="flex items-center justify-center gap-4 text-white sm:mx-0 sm:justify-start">
           <Link
             className="flex items-center gap-2 rounded-lg border border-telegram bg-telegramMuted p-2 font-semibold transition-colors hover:bg-telegram"
             href="https://t.me/addlist/1sE9l226z2JjOWI0"
