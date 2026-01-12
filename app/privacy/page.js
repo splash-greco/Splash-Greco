@@ -1,8 +1,8 @@
 export default function Privacy() {
   return (
-    <main className="rounded border border-cardBorder bg-cardBackground p-4 text-white">
+    <main className="rounded-lg border border-border bg-surface p-4 text-white">
       <h1 className="mb-4 text-xl font-bold">Privacy Policy</h1>
-      <section className="flex flex-col space-y-4">
+      <section className="flex flex-col gap-4">
         <div>
           <h2 className="font-bold">Introduction</h2>
           <p>

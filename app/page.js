@@ -1,16 +1,16 @@
-import RichiediVersioneWrapper from "@/components/home/richiediVersione/RichiediVersioneWrapper";
-import RicercaVersioneWrapper from "@/components/home/ricercaVersione/RicercaVersioneWrapper";
-import Hero from "@/components/home/hero";
-import Footer from "@/components/footer";
-import BannerFeedback from "@/components/home/BannerFeedback";
+import Hero from "@/components/Home/Hero";
+import Footer from "@/components/Footer";
+import FindTranslationWrapper from "@/components/Home/FindTranslation/FindTranslationWrapper";
+import RequestTranslationWrapper from "@/components/Home/RequestTranslation/RequestTranslationWrapper";
+import SupportBanner from "@/components/Home/SupportBanner";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <BannerFeedback />
-      <RicercaVersioneWrapper />
-      <RichiediVersioneWrapper />
+      <SupportBanner />
+      <FindTranslationWrapper />
+      <RequestTranslationWrapper />
       <Footer />
     </>
   );

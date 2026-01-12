@@ -1,10 +1,11 @@
-import { getVersione } from "@/lib/versioni";
 import { notFound } from "next/navigation";
-import VersioneInfo from "@/components/versione/VersioneInfo";
-import VersioneCard from "@/components/versione/VersioneCard";
-import BannerDonazione from "@/components/versione/BannerDonazione";
-import BannerTelegram from "@/components/versione/BannerTelegram";
-import Footer from "@/components/footer";
+import VersioneCard from "@/components/Translation/TranslationCard";
+import BannerTelegram from "@/components/Translation/TelegramBanner";
+import Footer from "@/components/Footer";
+import InfoTranslation from "@/components/Translation/InfoTranslation";
+import TranslationCard from "@/components/Translation/TranslationCard";
+import SupportBanner from "@/components/Translation/SupportBanner";
+import { getTranslation } from "@/api/translations";
 
 export async function generateMetadata({ params }) {
   let decodedId;
@@ -14,15 +15,16 @@ export async function generateMetadata({ params }) {
     notFound();
   }
 
-  const versione = await getVersione(decodedId);
+  const versione = await getTranslation(decodedId);
   if (!versione) notFound();
 
   return {
-    title: `${versione.titolo} | Splash Greco`,
+    title: `${versione.titolo}`,
     description: `${versione.versioneGreca ? versione.versioneGreca.slice(0, 70) + " | " : ""}${versione.versioneTradotta.slice(0, 70)}`,
     robots: "index, follow", // Assicura che sia indicizzabile
   };
 }
+
 export default async function Versione({ params }) {
   let decodedId;
   try {
@@ -31,16 +33,12 @@ export default async function Versione({ params }) {
     notFound();
   }
 
-  const versione = await getVersione(decodedId);
+  const versione = await getTranslation(decodedId);
   if (!versione) notFound();
 
   return (
-    <div className="flex flex-col space-y-4">
-      <VersioneInfo
-        titolo={versione.titolo}
-        autore={versione.autore}
-        libro={versione.libro}
-      />
+    <div className="flex flex-col gap-4">
+      <InfoTranslation titolo={versione.titolo} autore={versione.autore} />
       <VersioneCard
         label="Versione Greca"
         versione={
@@ -48,21 +46,11 @@ export default async function Versione({ params }) {
             ? versione.versioneGreca
             : "Versione Greca non disponibile."
         }
-        reportObject={{
-          titolo: versione.titolo,
-          autore: versione.autore,
-          libro: versione.libro,
-        }}
       />
-      <BannerDonazione />
-      <VersioneCard
+      <SupportBanner />
+      <TranslationCard
         label="Versione Tradotta"
         versione={versione.versioneTradotta}
-        reportObject={{
-          titolo: versione.titolo,
-          autore: versione.autore,
-          libro: versione.libro,
-        }}
       />
       <BannerTelegram />
       <Footer />

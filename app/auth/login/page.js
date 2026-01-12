@@ -1,6 +1,6 @@
 "use client";
 
-import LoginForm from "@/components/auth/LoginForm";
+import LoginForm from "@/components/Auth/LoginForm";
 import { useAuth } from "@/store/AuthContext";
 import Account from "@/app/account/page";
 import Loading from "@/app/loading";
