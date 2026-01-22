@@ -24,10 +24,6 @@ export default async function RootLayout({ children }) {
         <meta name="theme-color" content="#5d69be" />
 
         <meta
-          name="google-adsense-account"
-          content="ca-pub-4396867089428895"
-        ></meta>
-        <meta
           name="google-site-verification"
           content="QiGcqdTSfcoJXKqNPq4Btw669K4d6dQb_d4jC3HLDRM"
         />
