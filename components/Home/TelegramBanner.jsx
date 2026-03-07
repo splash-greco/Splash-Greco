@@ -25,8 +25,8 @@ export default function TelegramBanner() {
       </p>
       <p className="mb-1 text-white">Ci vediamo su Telegram! 🚀</p>
       <a
-        href="https://t.me/+NJaMbLxLqPJhOTA0"
-        className="flex cursor-pointer items-center justify-center gap-2 rounded bg-telegram p-2 text-center hover:bg-telegram/80 transition-colors"
+        href="https://t.me/+OmcUSpvZnHg3MGY0"
+        className="flex cursor-pointer items-center justify-center gap-2 rounded bg-telegram p-2 text-center transition-colors hover:bg-telegram/80"
       >
         <p className="font-bold text-white">Unisciti ora al canale</p>
         <FaTelegram size={25} fill="#eeeeee" />

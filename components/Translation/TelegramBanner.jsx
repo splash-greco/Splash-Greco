@@ -15,7 +15,7 @@ export default function TelegramBanner() {
         </div>
         <a
           className="whitespace-nowrap rounded bg-telegram px-2 py-1 text-sm font-semibold text-white transition-colors hover:bg-telegram/80"
-          href="https://t.me/addlist/1sE9l226z2JjOWI0"
+          href="https://t.me/+OmcUSpvZnHg3MGY0"
         >
           Unisciti
         </a>

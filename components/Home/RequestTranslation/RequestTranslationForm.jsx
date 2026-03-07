@@ -28,7 +28,7 @@ export default function RequestTranslationForm() {
 
   async function clientAction(formData) {
     // Richieste temporaneamente disabilitate
-    return 
+    return;
 
     setPending(true);
     try {
@@ -113,7 +113,7 @@ export default function RequestTranslationForm() {
         traduzione su{" "}
         <a
           className="font-semibold text-telegram underline"
-          href="https://t.me/addlist/1sE9l226z2JjOWI0"
+          href="https://t.me/+OmcUSpvZnHg3MGY0"
         >
           Telegram
         </a>
