@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { FaTelegram } from "react-icons/fa";
-import { FaChartBar } from "react-icons/fa6";
 
 export default function Hero() {
   return (
@@ -22,13 +21,6 @@ export default function Hero() {
           >
             Telegram
             <FaTelegram className="size-4" />
-          </Link>
-          <Link
-            className="flex items-center gap-2 rounded-lg border border-border bg-surface p-2 font-semibold transition-colors hover:bg-border"
-            href="https://splash-greco.userjot.com/board/"
-          >
-            Feedback
-            <FaChartBar className="size-4" />
           </Link>
         </div>
       </div>
