@@ -10,7 +10,7 @@ import { getTranslation } from "@/api/translations";
 export async function generateMetadata({ params }) {
   let decodedId;
   try {
-    decodedId = atob(decodeURIComponent(params.idVersione));
+    decodedId = atob(decodeURIComponent((await params).idVersione));
   } catch (error) {
     notFound();
   }
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }) {
 export default async function Versione({ params }) {
   let decodedId;
   try {
-    decodedId = atob(decodeURIComponent(params.idVersione));
+    decodedId = atob(decodeURIComponent((await params).idVersione));
   } catch (error) {
     notFound();
   }
